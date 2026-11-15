@@ -54,6 +54,15 @@ SCH.forEach(s=>{NM.forEach((n,i)=>{const id=nid++,k=R(4);
 });
 // ---------- Isolation : l’école vient de la session, jamais de la page ----------
 let ses=null;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let tok=null;
+const api=async(p,o={})=>{const r=await fetch('/api'+p,{method:o.method||'GET',headers:{'Content-Type':'application/json',...(tok&&{Authorization:'Bearer '+tok})},body:o.body?JSON.stringify(o.body):undefined});const d=await r.json().catch(()=>null);if(!r.ok)throw new Error((d&&d.error)||'Erreur '+r.status);return d};
+async function load(){const sid=ses.school_id,pr=['admin','comptable','directeur','parent'].includes(ses.role);
+ const[st,pa,ev,ms]=await Promise.all([api('/students'),pr?api('/payments'):[],api('/events'),api('/messages')]);
+ DB.students=st.map(s=>({id:s.id,school_id:sid,matricule:s.matricule,name:s.name,cl:s.cl,fee:s.fee,abs:s.abs_count,avg:+s.avg_grade,prev:+s.prev_avg,origin:s.origin}));
+ DB.payments=pa.filter(p=>st.some(s=>s.id===p.student_id)).map(p=>({id:p.id,school_id:sid,sid:p.student_id,amt:p.amt,mode:p.mode,date:p.date}));
+ DB.events=ev.map(e=>({id:e.id,school_id:sid,type:e.type,title:e.title,cl:e.cl,date:e.date}));
+ DB.msgs=ms.map(m=>({id:m.id,school_id:sid,sid:m.student_id,subj:m.subject,body:m.body,from:m.sender,date:String(m.created_at).slice(0,10)}))}
 const T=t=>DB[t].filter(x=>x.school_id===ses.school_id);          // filtre unique
 const get=(t,id)=>T(t).find(x=>x.id==id)||null;                    // « introuvable » si autre école
 const add=(t,o)=>{const r={id:nid++,school_id:ses.school_id,...o};DB[t].push(r);return r};
@@ -71,7 +80,7 @@ function loginView(msg=''){$('#app').innerHTML=`<div id="login"><div class="bran
 ${SCH.map(s=>`<p class="lbl" style="margin:12px 0 0">${s.name} (école ${s.tag})</p><div class="acc">${Object.keys(ROLES).map(r=>`<button onclick="fill('${r}@${s.tag.toLowerCase()}.tn')"><b>${ROLES[r]}</b><br>${r}@${s.tag.toLowerCase()}.tn</button>`).join('')}</div>`).join('')}
 <p class="lbl" style="margin-top:12px">Mot de passe de démonstration : Demo#2026</p></div></div>`}
 function fill(e){$('#em').value=e;$('#pw').value='Demo#2026'}
-function login(){const u=DB.users.find(x=>x.email===$('#em').value.trim()&&x.pw===$('#pw').value);if(!u)return loginView('Identifiants incorrects.');ses=u;cur=MENU[u.role][0];shell()}
+async function login(){const em=$('#em').value.trim();try{const d=await api('/login',{method:'POST',body:{email:em,password:$('#pw').value}});tok=d.token;const p=JSON.parse(atob(tok.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));ses={school_id:p.school_id,role:p.role,sid:p.sid,email:em};await load();cur=MENU[ses.role][0];shell()}catch(e){loginView(e.message)}}
 function shell(){$('#app').innerHTML=`<aside><div class="brand">SCOLA<b>RIS</b></div><div class="who"><b>${sch().name}</b>${ROLES[ses.role]} · ${ses.email}<br>Plan ${sch().plan}</div><nav>${MENU[ses.role].map(k=>`<button id="n_${k}" onclick="go('${k}')">${LAB[k]}</button>`).join('')}<button onclick="ses=null;loginView()">⟵ Déconnexion</button></nav></aside><main id="main"></main>`;go(cur)}
 function go(k){cur=k;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='n_'+k));const t=LAB[k];$('#main').innerHTML=`<div class="top"><h2>${t.split(' ')[0]} <i>${t.split(' ').slice(1).join(' ')||'/'}</i></h2><span class="lbl">${sch().name} · ${new Date('2026-11-15').toLocaleDateString('fr-FR',{dateStyle:'long'})}</span></div><div id="v"></div>`;$('#v').innerHTML=V[k]()}
 // ---------- Vues ----------
@@ -86,21 +95,21 @@ dash(){const S=T('students'),P=T('payments'),late=S.filter(s=>paid(s)<900),rk=S.
  <div class="card"><h3>Recettes mensuelles (DT)</h3>${rev()}</div>
  <div class="card"><h3>Moyenne par classe</h3>${bars(['CP','CE1','CE2'].map(c=>{const x=S.filter(s=>s.cl===c);return[c,+(x.reduce((a,s)=>a+s.avg,0)/x.length).toFixed(1)]}),20)}</div>
  <div class="card"><h3>Absences vs résultats</h3><p class="lbl">Élèves ≥ 6 absences : moyenne ${avg(S.filter(s=>s.abs>=6))} · autres : ${avg(S.filter(s=>s.abs<6))}</p>${bars([['Moy. ≥ 6 abs.',avg(S.filter(s=>s.abs>=6)),'r'],['Moy. < 6 abs.',avg(S.filter(s=>s.abs<6))]],20)}</div></div>`},
-stu(){const S=ses.role==='parent'||ses.role==='eleve'?[me()]:T('students');
- return `<div class="card sc"><table><tr><th>Matricule</th><th>Nom</th><th>Classe</th><th>Moy.</th><th>Abs.</th>${['admin','comptable','directeur'].includes(ses.role)?'<th>Solde</th>':''}</tr>${S.map(s=>`<tr><td>${s.id}</td><td>${s.name}</td><td>${s.cl}</td><td>${s.avg}</td><td>${s.abs}</td>${['admin','comptable','directeur'].includes(ses.role)?`<td>${900-paid(s)} DT</td>`:''}</tr>`).join('')}</table></div>`},
+stu(){const S=ses.role==='parent'||ses.role==='eleve'?[me()]:T('students'),fin=['admin','comptable','directeur'].includes(ses.role),adm=ses.role==='admin',ed=['admin','enseignant'].includes(ses.role);
+ return `${adm?`<div class="card" style="margin-bottom:14px"><h3>Nouvel élève</h3><div class="f" style="margin-top:8px"><input id="sn" placeholder="Nom complet"><select id="sc"><option>CP</option><option>CE1</option><option>CE2</option></select><input id="so" placeholder="Origine" value="Tunis"><button class="b" onclick="addStu()">Ajouter</button></div></div>`:''}<div class="card sc"><table><tr><th>Matricule</th><th>Nom</th><th>Classe</th><th>Moy.</th><th>Abs.</th>${fin?'<th>Solde</th>':''}${ed?'<th></th>':''}</tr>${S.map(s=>`<tr><td>${s.matricule}</td><td>${esc(s.name)}</td><td>${s.cl}</td><td>${s.avg}</td><td>${s.abs}</td>${fin?`<td>${900-paid(s)} DT</td>`:''}${ed?`<td><button class="b s" onclick="editStu(${s.id})">Notes</button>${adm?` <button class="b s" onclick="delStu(${s.id})">Suppr.</button>`:''}</td>`:''}</tr>`).join('')}</table></div>`},
 pay(){const S=T('students'),can=['admin','comptable'].includes(ses.role);
  return `${can?`<div class="card" style="margin-bottom:14px"><h3>Nouveau paiement</h3><div class="f" style="margin-top:8px"><select id="ps">${S.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}</select><input id="pa" type="number" value="300"><select id="pm"><option>Espèces</option><option>Virement</option><option>Mobile money</option></select><button class="b" onclick="addPay()">Enregistrer</button></div><div class="lbl">Un reçu et un message automatique sont envoyés au parent.</div></div>`:''}
  <div class="card sc"><table><tr><th>Date</th><th>Élève</th><th>Montant</th><th>Mode</th></tr>${T('payments').slice().reverse().map(p=>`<tr><td>${p.date}</td><td>${get('students',p.sid).name}</td><td>${p.amt} DT</td><td>${p.mode}</td></tr>`).join('')}</table></div>
  <h3 style="margin:16px 0 8px">Impayés</h3><div class="card sc"><table>${S.filter(s=>paid(s)<900).map(s=>`<tr><td>${s.name}</td><td>Reste ${900-paid(s)} DT</td><td><span class="tag ${paid(s)<=300?'r':'o'}">${paid(s)<=300?'critique':'à relancer'}</span></td></tr>`).join('')}</table></div>`},
 hw(){const can=['admin','enseignant'].includes(ses.role),E=T('events').filter(e=>ses.role==='parent'||ses.role==='eleve'?e.cl===me().cl:true).sort((a,b)=>a.date.localeCompare(b.date));
  return `${can?`<div class="card" style="margin-bottom:14px"><h3>Publier</h3><div class="f" style="margin-top:8px"><select id="et"><option>Devoir</option><option>Contrôle</option><option>Examen</option></select><input id="ett" placeholder="Titre"><select id="ec"><option>CP</option><option>CE1</option><option>CE2</option></select><input id="ed" type="date" value="2026-11-30"><button class="b" onclick="addEv()">Publier</button></div></div>`:''}
- <div class="card sc"><table><tr><th>Date</th><th>Type</th><th>Titre</th><th>Classe</th></tr>${E.map(e=>`<tr><td>${e.date}</td><td><span class="tag ${e.type==='Examen'?'r':'o'}">${e.type}</span></td><td>${e.title}</td><td>${e.cl}</td></tr>`).join('')}</table></div>`},
+ <div class="card sc"><table><tr><th>Date</th><th>Type</th><th>Titre</th><th>Classe</th></tr>${E.map(e=>`<tr><td>${e.date}</td><td><span class="tag ${e.type==='Examen'?'r':'o'}">${e.type}</span></td><td>${esc(e.title)}</td><td>${e.cl}</td>${can?`<td><button class="b s" onclick="delEv(${e.id})">Suppr.</button></td>`:''}</tr>`).join('')}</table></div>`},
 cal(){const E=T('events').filter(e=>ses.role==='parent'||ses.role==='eleve'?e.cl===me().cl:true),y=2026,first=(new Date(y,month,1).getDay()+6)%7,n=new Date(y,month+1,0).getDate();let c=['L','M','M','J','V','S','D'].map(d=>`<div class="h">${d}</div>`).join('')+'<div></div>'.repeat(first);
  for(let d=1;d<=n;d++){const ds=`${y}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;c+=`<div><b>${d}</b>${E.filter(e=>e.date===ds).map(e=>`<em class="${e.type==='Devoir'?'':'c'}">${e.type[0]}·${e.cl} ${e.title}</em>`).join('')}</div>`}
  return `<div class="f" style="max-width:340px"><button class="b s" onclick="month=Math.max(9,month-1);go('cal')">◀</button><b style="text-align:center">${new Date(y,month,1).toLocaleDateString('fr-FR',{month:'long'}).toUpperCase()}</b><button class="b s" onclick="month=Math.min(11,month+1);go('cal')">▶</button></div><div class="cal">${c}</div><p class="lbl">D = devoir · C = contrôle · E = examen</p>`},
 msg(){const can=['admin','enseignant'].includes(ses.role),M=T('msgs').filter(m=>['parent','eleve'].includes(ses.role)?m.sid===ses.sid:true).slice().reverse();
  return `${can?`<div class="card" style="margin-bottom:14px"><h3>Nouveau message</h3><div class="f" style="margin-top:8px"><select id="ms">${T('students').map(s=>`<option value="${s.id}">Parent de ${s.name}</option>`).join('')}</select><input id="mo" placeholder="Objet"><input id="mb" placeholder="Message"><button class="b" onclick="sendMsg()">Envoyer</button></div><div class="lbl">Un message envoyé est immuable (ni modifiable, ni supprimable).</div></div>`:''}
- ${M.map(m=>`<div class="msg"><b>${m.subj}</b> <span class="lbl">· ${m.date} · ${m.from}</span><br>${m.body}</div>`).join('')||'<p class="lbl">Aucun message.</p>'}`},
+ ${M.map(m=>`<div class="msg"><b>${esc(m.subj)}</b> <span class="lbl">· ${m.date} · ${m.from}</span><br>${esc(m.body)}</div>`).join('')||'<p class="lbl">Aucun message.</p>'}`},
 child(){const s=me(),P=T('payments').filter(p=>p.sid===s.id);
  return `<div class="grid"><div class="card"><div class="lbl">Élève</div><div class="kpi" style="font-size:24px">${s.name}</div>${s.cl}</div><div class="card g"><div class="lbl">Moyenne générale</div><div class="kpi">${s.avg}</div></div><div class="card"><div class="lbl">Absences</div><div class="kpi">${s.abs}</div></div>${ses.role==='parent'?`<div class="card g"><div class="lbl">Solde restant</div><div class="kpi">${900-paid(s)} DT</div></div>`:''}</div>${ses.role==='parent'?`<div class="card sc"><h3>Paiements</h3><table>${P.map(p=>`<tr><td>${p.date}</td><td>${p.amt} DT</td><td>${p.mode}</td><td><span class="tag">reçu PDF</span></td></tr>`).join('')}</table></div>`:''}`},
 risk(){const S=T('students').filter(s=>risk(s).length).sort((a,b)=>risk(b).length-risk(a).length);
@@ -116,12 +125,21 @@ const avg=a=>a.length?+(a.reduce((x,s)=>x+s.avg,0)/a.length).toFixed(1):0;
 function rev(){const m={9:0,10:0,11:0};T('payments').forEach(p=>m[+p.date.split('-')[1]]+=p.amt);const fc=Math.round((m[10]+m[11])/2),mx=Math.max(...Object.values(m),fc,1);
  return [['Sept',m[9]],['Oct',m[10]],['Nov',m[11]],['Déc (prévision)',fc,'r']].map(([l,v,c])=>`<div class="lbl">${l} · ${v}</div><div class="bar"><i class="${c||''}" style="width:${100*v/mx}%${c?';opacity:.6':''}"></i></div>`).join('')}
 // ---------- Actions ----------
-function addPay(){const s=get('students',$('#ps').value),a=+$('#pa').value,m=$('#pm').value;if(!s||a<=0)return;add('payments',{sid:s.id,amt:a,mode:m,date:'2026-11-15'});
- add('msgs',{sid:s.id,subj:'Paiement reçu',from:'Comptabilité',date:'2026-11-15',body:`Montant : ${a} DT (${m}) le 15/11/2026. Nouveau solde : ${900-paid(s)} DT. Reçu PDF disponible dans le dossier de l’élève.`});go('pay')}
-function addEv(){if(!$('#ett').value)return;add('events',{type:$('#et').value,title:$('#ett').value,date:$('#ed').value,cl:$('#ec').value});go('hw')}
-function sendMsg(){if(!$('#mo').value)return;add('msgs',{sid:+$('#ms').value,subj:$('#mo').value,body:$('#mb').value,from:ROLES[ses.role],date:'2026-11-15'});go('msg')}
-function runIso(){const o=DB.students.find(s=>s.school_id!==ses.school_id),op=DB.payments.find(p=>p.school_id!==ses.school_id);
- const t=[['Lister les élèves : uniquement l’école '+sch().tag,T('students').every(s=>s.school_id===ses.school_id)],['Ouvrir /eleve/'+o.id+' (autre école) → introuvable',get('students',o.id)===null],['Modifier le paiement n°'+op.id+' (autre école) → refusé',get('payments',op.id)===null],['Statistiques : comptées uniquement pour l’école '+sch().tag,T('students').length===12],['Messages : uniquement l’école '+sch().tag,T('msgs').every(m=>m.school_id===ses.school_id)]];
- $('#isr').innerHTML=t.map(([l,r])=>`<p class="${r?'ok':'ko'}">${r?'✔':'✘'} ${l}</p>`).join('')}
+const run=async f=>{try{await f()}catch(e){alert(e.message)}};
+function addPay(){run(async()=>{await api('/payments',{method:'POST',body:{student_id:+$('#ps').value,amt:+$('#pa').value,mode:$('#pm').value}});await load();go('pay')})}
+function addEv(){if(!$('#ett').value)return;run(async()=>{await api('/events',{method:'POST',body:{type:$('#et').value,title:$('#ett').value,cl:$('#ec').value,date:$('#ed').value}});await load();go('hw')})}
+function delEv(id){if(confirm('Supprimer cet élément ?'))run(async()=>{await api('/events/'+id,{method:'DELETE'});await load();go('hw')})}
+function sendMsg(){if(!$('#mo').value)return;run(async()=>{await api('/messages',{method:'POST',body:{student_id:+$('#ms').value,subject:$('#mo').value,body:$('#mb').value}});await load();go('msg')})}
+function addStu(){if(!$('#sn').value)return;run(async()=>{await api('/students',{method:'POST',body:{name:$('#sn').value,cl:$('#sc').value,origin:$('#so').value}});await load();go('stu')})}
+function editStu(id){const s=get('students',id),n=prompt('Moyenne (0-20)',s.avg);if(n===null)return;const a=prompt('Absences',s.abs);if(a===null)return;run(async()=>{await api('/students/'+id,{method:'PUT',body:{avg_grade:+n,abs_count:+a}});await load();go('stu')})}
+function delStu(id){if(confirm('Supprimer cet élève ?'))run(async()=>{await api('/students/'+id,{method:'DELETE'});await load();go('stu')})}
+async function runIso(){const o=ses.school_id===1?13:1,out=[];
+ const t=async(l,f)=>{let ok;try{ok=await f()}catch(e){ok=false}out.push(`<p class="${ok?'ok':'ko'}">${ok?'✔':'✘'} ${l}</p>`)};
+ const fail=async(p,op)=>{try{await api(p,op);return false}catch(e){return /Introuvable|refus/i.test(e.message)}};
+ await t('Liste des élèves : uniquement l’école '+sch().tag,async()=>(await api('/students')).every(s=>s.school_id===ses.school_id));
+ await t('Ouvrir /api/students/'+o+' (autre école) → introuvable',()=>fail('/students/'+o));
+ await t('Payer pour l’élève '+o+' (autre école) → refusé',()=>fail('/payments',{method:'POST',body:{student_id:o,amt:10}}));
+ await t('Modifier l’élève '+o+' (autre école) → refusé',()=>fail('/students/'+o,{method:'PUT',body:{abs_count:0}}));
+ $('#isr').innerHTML=out.join('')}
 loginView();
 </script></body></html>

@@ -14,3 +14,5 @@ FOREACH t IN ARRAY ARRAY['students','payments','events','messages','audit_log'] 
  EXECUTE format('DROP POLICY IF EXISTS tenant ON %I',t);
  EXECUTE format('CREATE POLICY tenant ON %I USING (school_id=NULLIF(current_setting(''app.school_id'',true),'''')::int) WITH CHECK (school_id=NULLIF(current_setting(''app.school_id'',true),'''')::int)',t);
 END LOOP; END $$;
+
+CREATE OR REPLACE VIEW v_students AS SELECT * FROM students WHERE deleted_at IS NULL;
