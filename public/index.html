@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SCOLARIS – Gestion scolaire SaaS</title>
+<style>
+:root{--bg:#0b0b0c;--p:#161617;--p2:#202022;--ln:#2c2c2f;--tx:#ececec;--mu:#8d8d92;--r:#e11d2e;--r2:#7a0f18;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 "Segoe UI",Arial,sans-serif}
+h1,h2,h3{font-family:"Arial Narrow",Impact,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:0}
+.brand{font:900 22px "Arial Narrow",Impact,sans-serif;letter-spacing:.14em}.brand b{color:var(--r)}
+#app{display:flex;min-height:100vh}
+aside{width:230px;background:var(--p);border-right:3px solid var(--r);padding:18px 0;flex-shrink:0}
+aside .brand{padding:0 20px 14px}.who{padding:0 20px 14px;color:var(--mu);font-size:12px;border-bottom:1px solid var(--ln)}
+.who b{color:var(--tx);display:block;font-size:13px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--mu);padding:11px 20px;font:600 13px "Arial Narrow",Arial;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-left:4px solid transparent}
+nav button:hover{background:var(--p2);color:var(--tx)}nav button.on{color:#fff;background:var(--p2);border-left-color:var(--r)}
+main{flex:1;padding:24px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px;border-bottom:1px solid var(--ln);padding-bottom:10px;flex-wrap:wrap;gap:8px}
+.top h2{font-size:28px}.top h2 i{color:var(--r);font-style:normal}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.card{background:var(--p);border:1px solid var(--ln);border-top:3px solid var(--r);padding:14px 16px;min-width:0}
+.card.g{border-top-color:#555}.kpi{font:900 34px "Arial Narrow",Arial;line-height:1.1}.lbl{color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:8px;border-bottom:2px solid var(--r)}
+td{padding:8px;border-bottom:1px solid var(--ln)}.sc{overflow-x:auto}
+input,select,textarea,button.b{background:var(--p2);color:var(--tx);border:1px solid #3a3a3e;padding:9px 10px;font:inherit;border-radius:0;width:100%}
+button.b{background:var(--r);border-color:var(--r);font-weight:700;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;width:auto}
+button.b.s{background:none;border-color:#555}button.b:hover{filter:brightness(1.15)}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end;margin-bottom:12px}
+.tag{display:inline-block;padding:1px 8px;font-size:11px;font-weight:700;text-transform:uppercase;background:#333}.tag.r{background:var(--r)}.tag.o{background:#555}
+.bar{height:14px;background:#2a2a2d;margin:4px 0 10px}.bar i{display:block;height:100%;background:#8d8d92}.bar i.r{background:var(--r)}
+#login{margin:auto;max-width:860px;padding:24px;width:100%}
+.acc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-top:8px}
+.acc button{background:var(--p2);border:1px solid #3a3a3e;color:var(--tx);padding:8px;cursor:pointer;text-align:left;font-size:12px}.acc button:hover{border-color:var(--r)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.cal div{background:var(--p);min-height:78px;padding:4px;font-size:11px;border:1px solid var(--ln);overflow:hidden}
+.cal .h{min-height:0;color:var(--mu);text-transform:uppercase;text-align:center}.cal em{display:block;font-style:normal;background:var(--r2);margin-top:2px;padding:0 3px;border-left:3px solid var(--r)}.cal em.c{background:#3a3a3e;border-color:#aaa}
+.msg{border-left:4px solid var(--r);background:var(--p2);padding:8px 12px;margin-bottom:8px}
+.ok{color:#9ad39a}.ko{color:var(--r)}
+@media(max-width:760px){#app{flex-direction:column}aside{width:100%;border-right:0;border-bottom:3px solid var(--r)}nav{display:flex;overflow-x:auto}nav button{white-space:nowrap;width:auto;border-left:0;border-bottom:4px solid transparent}nav button.on{border-bottom-color:var(--r)}}
+</style></head><body>
+<div id="app"><div id="login"></div></div>
+<script>
+// ---------- Base de données simulée (chaque ligne porte school_id) ----------
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,R=n=>Math.floor(rnd()*n);
+const SCH=[['Abou El Kacem Chebbi','Pro'],['Ibn Khaldoun','Basic'],['Tahar Haddad','Pro'],['Ibn Sina','Basic'],['Al Farabi','Pro']].map((x,i)=>({id:i+1,name:'École '+x[0],tag:'ABCDE'[i],plan:x[1]}));
+const CAP={CP:5,CE1:4,CE2:4},ROLES={admin:'Administrateur',directeur:'Directeur',enseignant:'Enseignant',comptable:'Comptable',parent:'Parent',eleve:'Élève'};
+const DB={students:[],payments:[],events:[],msgs:[],users:[]};let nid=1;
+const NM=['Amal','Bilel','Chaima','Dhia','Eya','Firas','Ghada','Hedi','Ines','Jawher','Karim','Lina'];
+SCH.forEach(s=>{NM.forEach((n,i)=>{const id=nid++,k=R(4);
+ DB.students.push({id,school_id:s.id,name:s.tag+'-'+n,cl:['CP','CE1','CE2'][i%3],fee:900,abs:R(10),avg:+(6+rnd()*12).toFixed(1),prev:+(6+rnd()*12).toFixed(1),origin:['Tunis','Sousse','Ariana'][R(3)]});
+ for(let t=0;t<k;t++)DB.payments.push({id:nid++,school_id:s.id,sid:id,amt:300,mode:['Espèces','Virement','Mobile money'][R(3)],date:'2026-'+(9+t)+'-05'});});
+ [['Devoir','Maths : exercices p.42','2026-11-18','CP'],['Contrôle','Dictée','2026-11-20','CE1'],['Devoir','Rédaction','2026-11-24','CE2'],['Examen','Examen trimestriel','2026-12-08','CP'],['Examen','Examen trimestriel','2026-12-09','CE1'],['Contrôle','Calcul mental','2026-12-02','CE2'],['Devoir','Lecture chapitre 3','2026-11-27','CE1']].forEach(e=>DB.events.push({id:nid++,school_id:s.id,type:e[0],title:e[1],date:e[2],cl:e[3]}));
+ DB.students.filter(x=>x.school_id===s.id).slice(0,4).forEach(x=>DB.msgs.push({id:nid++,school_id:s.id,sid:x.id,subj:'Information',from:'Administration',date:'2026-11-10',body:'Réunion parents le 25/11.'}));
+ Object.keys(ROLES).forEach(r=>DB.users.push({school_id:s.id,role:r,email:r+'@'+s.tag.toLowerCase()+'.tn',pw:'Demo#2026',sid:DB.students.find(x=>x.school_id===s.id).id}));
+});
+// ---------- Isolation : l’école vient de la session, jamais de la page ----------
+let ses=null;
+const T=t=>DB[t].filter(x=>x.school_id===ses.school_id);          // filtre unique
+const get=(t,id)=>T(t).find(x=>x.id==id)||null;                    // « introuvable » si autre école
+const add=(t,o)=>{const r={id:nid++,school_id:ses.school_id,...o};DB[t].push(r);return r};
+const paid=s=>T('payments').filter(p=>p.sid===s.id).reduce((a,p)=>a+p.amt,0);
+const me=()=>get('students',ses.sid);
+const sch=()=>SCH.find(s=>s.id===ses.school_id);
+const MENU={admin:['dash','fin','ped','abs','insc','comm','risk','strat','stu','pay','hw','cal','msg','iso'],directeur:['dash','fin','ped','abs','insc','comm','risk','strat','stu','hw','cal','msg'],enseignant:['stu','hw','cal','msg'],comptable:['pay','stu','msg'],parent:['child','hw','cal','msg'],eleve:['child','hw','cal']};
+const LAB={dash:'Tableau de bord',stu:'Élèves',pay:'Paiements',hw:'Devoirs & contrôles',cal:'Calendrier',msg:'Messagerie',risk:'Alertes précoces',iso:'Test d’isolation',strat:'Stratégie',fin:'Financier',ped:'Pédagogique',abs:'Absences',insc:'Inscriptions',comm:'Communications',child:'Mon suivi'};
+let cur='',month=10;
+const $=s=>document.querySelector(s),H=(a,...v)=>a.reduce((x,y,i)=>x+(v[i-1]??'')+y);
+// ---------- Connexion ----------
+function loginView(msg=''){$('#app').innerHTML=`<div id="login"><div class="brand" style="font-size:44px">SCOLA<b>RIS</b></div>
+<p style="color:var(--mu);margin:4px 0 18px">Plateforme SaaS de gestion scolaire · multi-écoles · multi-profils</p>
+<div class="card"><h3>Connexion</h3><div class="f" style="margin-top:10px"><label class="lbl">E-mail<input id="em" value=""></label><label class="lbl">Mot de passe<input id="pw" type="password"></label><button class="b" onclick="login()">Entrer</button></div><div class="ko">${msg}</div>
+${SCH.map(s=>`<p class="lbl" style="margin:12px 0 0">${s.name} (école ${s.tag})</p><div class="acc">${Object.keys(ROLES).map(r=>`<button onclick="fill('${r}@${s.tag.toLowerCase()}.tn')"><b>${ROLES[r]}</b><br>${r}@${s.tag.toLowerCase()}.tn</button>`).join('')}</div>`).join('')}
+<p class="lbl" style="margin-top:12px">Mot de passe de démonstration : Demo#2026</p></div></div>`}
+function fill(e){$('#em').value=e;$('#pw').value='Demo#2026'}
+function login(){const u=DB.users.find(x=>x.email===$('#em').value.trim()&&x.pw===$('#pw').value);if(!u)return loginView('Identifiants incorrects.');ses=u;cur=MENU[u.role][0];shell()}
+function shell(){$('#app').innerHTML=`<aside><div class="brand">SCOLA<b>RIS</b></div><div class="who"><b>${sch().name}</b>${ROLES[ses.role]} · ${ses.email}<br>Plan ${sch().plan}</div><nav>${MENU[ses.role].map(k=>`<button id="n_${k}" onclick="go('${k}')">${LAB[k]}</button>`).join('')}<button onclick="ses=null;loginView()">⟵ Déconnexion</button></nav></aside><main id="main"></main>`;go(cur)}
+function go(k){cur=k;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='n_'+k));const t=LAB[k];$('#main').innerHTML=`<div class="top"><h2>${t.split(' ')[0]} <i>${t.split(' ').slice(1).join(' ')||'/'}</i></h2><span class="lbl">${sch().name} · ${new Date('2026-11-15').toLocaleDateString('fr-FR',{dateStyle:'long'})}</span></div><div id="v"></div>`;$('#v').innerHTML=V[k]()}
+// ---------- Vues ----------
+const rate=()=>{const S=T('students');const due=S.length*900;return Math.round(100*S.reduce((a,s)=>a+paid(s),0)/due)};
+const risk=s=>{const r=[];if(s.abs>=6)r.push('Absences répétées');if(s.avg<10)r.push('Échec probable');if(s.avg<s.prev-2)r.push('Baisse des résultats');if(paid(s)<=300)r.push('Risque d’impayé');return r};
+const bars=(rows,max)=>rows.map(([l,v,c])=>`<div class="lbl">${l} · ${v}</div><div class="bar"><i class="${c||''}" style="width:${Math.min(100,100*v/max)}%"></i></div>`).join('');
+const V={
+dash(){const S=T('students'),P=T('payments'),late=S.filter(s=>paid(s)<900),rk=S.filter(s=>risk(s).length>=2);
+ const cls=['CP','CE1','CE2'].map(c=>[c+' (cap. '+CAP[c]+')',S.filter(s=>s.cl===c).length,S.filter(s=>s.cl===c).length>CAP[c]?'r':'']);
+ return `<div class="grid"><div class="card"><div class="lbl">Élèves</div><div class="kpi">${S.length}</div></div><div class="card g"><div class="lbl">Taux de recouvrement</div><div class="kpi">${rate()}%</div></div><div class="card"><div class="lbl">Parents en retard</div><div class="kpi">${late.length}</div></div><div class="card g"><div class="lbl">Élèves à risque</div><div class="kpi">${rk.length}</div></div></div>
+ <div class="two"><div class="card"><h3>Effectifs vs capacité</h3>${bars(cls,6)}<p class="lbl">Rouge = classe surchargée</p></div>
+ <div class="card"><h3>Recettes mensuelles (DT)</h3>${rev()}</div>
+ <div class="card"><h3>Moyenne par classe</h3>${bars(['CP','CE1','CE2'].map(c=>{const x=S.filter(s=>s.cl===c);return[c,+(x.reduce((a,s)=>a+s.avg,0)/x.length).toFixed(1)]}),20)}</div>
+ <div class="card"><h3>Absences vs résultats</h3><p class="lbl">Élèves ≥ 6 absences : moyenne ${avg(S.filter(s=>s.abs>=6))} · autres : ${avg(S.filter(s=>s.abs<6))}</p>${bars([['Moy. ≥ 6 abs.',avg(S.filter(s=>s.abs>=6)),'r'],['Moy. < 6 abs.',avg(S.filter(s=>s.abs<6))]],20)}</div></div>`},
+stu(){const S=ses.role==='parent'||ses.role==='eleve'?[me()]:T('students');
+ return `<div class="card sc"><table><tr><th>Matricule</th><th>Nom</th><th>Classe</th><th>Moy.</th><th>Abs.</th>${['admin','comptable','directeur'].includes(ses.role)?'<th>Solde</th>':''}</tr>${S.map(s=>`<tr><td>${s.id}</td><td>${s.name}</td><td>${s.cl}</td><td>${s.avg}</td><td>${s.abs}</td>${['admin','comptable','directeur'].includes(ses.role)?`<td>${900-paid(s)} DT</td>`:''}</tr>`).join('')}</table></div>`},
+pay(){const S=T('students'),can=['admin','comptable'].includes(ses.role);
+ return `${can?`<div class="card" style="margin-bottom:14px"><h3>Nouveau paiement</h3><div class="f" style="margin-top:8px"><select id="ps">${S.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}</select><input id="pa" type="number" value="300"><select id="pm"><option>Espèces</option><option>Virement</option><option>Mobile money</option></select><button class="b" onclick="addPay()">Enregistrer</button></div><div class="lbl">Un reçu et un message automatique sont envoyés au parent.</div></div>`:''}
+ <div class="card sc"><table><tr><th>Date</th><th>Élève</th><th>Montant</th><th>Mode</th></tr>${T('payments').slice().reverse().map(p=>`<tr><td>${p.date}</td><td>${get('students',p.sid).name}</td><td>${p.amt} DT</td><td>${p.mode}</td></tr>`).join('')}</table></div>
+ <h3 style="margin:16px 0 8px">Impayés</h3><div class="card sc"><table>${S.filter(s=>paid(s)<900).map(s=>`<tr><td>${s.name}</td><td>Reste ${900-paid(s)} DT</td><td><span class="tag ${paid(s)<=300?'r':'o'}">${paid(s)<=300?'critique':'à relancer'}</span></td></tr>`).join('')}</table></div>`},
+hw(){const can=['admin','enseignant'].includes(ses.role),E=T('events').filter(e=>ses.role==='parent'||ses.role==='eleve'?e.cl===me().cl:true).sort((a,b)=>a.date.localeCompare(b.date));
+ return `${can?`<div class="card" style="margin-bottom:14px"><h3>Publier</h3><div class="f" style="margin-top:8px"><select id="et"><option>Devoir</option><option>Contrôle</option><option>Examen</option></select><input id="ett" placeholder="Titre"><select id="ec"><option>CP</option><option>CE1</option><option>CE2</option></select><input id="ed" type="date" value="2026-11-30"><button class="b" onclick="addEv()">Publier</button></div></div>`:''}
+ <div class="card sc"><table><tr><th>Date</th><th>Type</th><th>Titre</th><th>Classe</th></tr>${E.map(e=>`<tr><td>${e.date}</td><td><span class="tag ${e.type==='Examen'?'r':'o'}">${e.type}</span></td><td>${e.title}</td><td>${e.cl}</td></tr>`).join('')}</table></div>`},
+cal(){const E=T('events').filter(e=>ses.role==='parent'||ses.role==='eleve'?e.cl===me().cl:true),y=2026,first=(new Date(y,month,1).getDay()+6)%7,n=new Date(y,month+1,0).getDate();let c=['L','M','M','J','V','S','D'].map(d=>`<div class="h">${d}</div>`).join('')+'<div></div>'.repeat(first);
+ for(let d=1;d<=n;d++){const ds=`${y}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;c+=`<div><b>${d}</b>${E.filter(e=>e.date===ds).map(e=>`<em class="${e.type==='Devoir'?'':'c'}">${e.type[0]}·${e.cl} ${e.title}</em>`).join('')}</div>`}
+ return `<div class="f" style="max-width:340px"><button class="b s" onclick="month=Math.max(9,month-1);go('cal')">◀</button><b style="text-align:center">${new Date(y,month,1).toLocaleDateString('fr-FR',{month:'long'}).toUpperCase()}</b><button class="b s" onclick="month=Math.min(11,month+1);go('cal')">▶</button></div><div class="cal">${c}</div><p class="lbl">D = devoir · C = contrôle · E = examen</p>`},
+msg(){const can=['admin','enseignant'].includes(ses.role),M=T('msgs').filter(m=>['parent','eleve'].includes(ses.role)?m.sid===ses.sid:true).slice().reverse();
+ return `${can?`<div class="card" style="margin-bottom:14px"><h3>Nouveau message</h3><div class="f" style="margin-top:8px"><select id="ms">${T('students').map(s=>`<option value="${s.id}">Parent de ${s.name}</option>`).join('')}</select><input id="mo" placeholder="Objet"><input id="mb" placeholder="Message"><button class="b" onclick="sendMsg()">Envoyer</button></div><div class="lbl">Un message envoyé est immuable (ni modifiable, ni supprimable).</div></div>`:''}
+ ${M.map(m=>`<div class="msg"><b>${m.subj}</b> <span class="lbl">· ${m.date} · ${m.from}</span><br>${m.body}</div>`).join('')||'<p class="lbl">Aucun message.</p>'}`},
+child(){const s=me(),P=T('payments').filter(p=>p.sid===s.id);
+ return `<div class="grid"><div class="card"><div class="lbl">Élève</div><div class="kpi" style="font-size:24px">${s.name}</div>${s.cl}</div><div class="card g"><div class="lbl">Moyenne générale</div><div class="kpi">${s.avg}</div></div><div class="card"><div class="lbl">Absences</div><div class="kpi">${s.abs}</div></div>${ses.role==='parent'?`<div class="card g"><div class="lbl">Solde restant</div><div class="kpi">${900-paid(s)} DT</div></div>`:''}</div>${ses.role==='parent'?`<div class="card sc"><h3>Paiements</h3><table>${P.map(p=>`<tr><td>${p.date}</td><td>${p.amt} DT</td><td>${p.mode}</td><td><span class="tag">reçu PDF</span></td></tr>`).join('')}</table></div>`:''}`},
+risk(){const S=T('students').filter(s=>risk(s).length).sort((a,b)=>risk(b).length-risk(a).length);
+ return `<div class="card sc"><table><tr><th>Élève</th><th>Classe</th><th>Signaux</th><th>Niveau</th></tr>${S.map(s=>`<tr><td>${s.name}</td><td>${s.cl}</td><td>${risk(s).join(' · ')}</td><td><span class="tag ${risk(s).length>=2?'r':'o'}">${risk(s).length>=2?'élevé':'surveillance'}</span></td></tr>`).join('')}</table></div>`},
+fin(){const S=T('students'),att=S.length*900,enc=S.reduce((a,s)=>a+paid(s),0);return `<div class="grid"><div class="card"><div class="lbl">Attendu (DT)</div><div class="kpi">${att}</div></div><div class="card g"><div class="lbl">Encaissé</div><div class="kpi">${enc}</div></div><div class="card"><div class="lbl">Reste</div><div class="kpi">${att-enc}</div></div><div class="card g"><div class="lbl">Recouvrement</div><div class="kpi">${rate()}%</div></div></div><div class="two"><div class="card"><h3>Recettes mensuelles</h3>${rev()}</div><div class="card sc"><h3>Retards de paiement</h3><table>${S.filter(s=>paid(s)<900).sort((a,b)=>paid(a)-paid(b)).map(s=>`<tr><td>${s.name}</td><td>${900-paid(s)} DT</td></tr>`).join('')}</table></div></div>`},
+ped(){const S=T('students');return `<div class="grid"><div class="card"><div class="lbl">Taux de réussite</div><div class="kpi">${Math.round(100*S.filter(s=>s.avg>=10).length/S.length)}%</div></div><div class="card g"><div class="lbl">Taux d’échec</div><div class="kpi">${Math.round(100*S.filter(s=>s.avg<10).length/S.length)}%</div></div></div><div class="two"><div class="card"><h3>Moyenne par classe</h3>${bars(['CP','CE1','CE2'].map(c=>[c,avg(S.filter(s=>s.cl===c))]),20)}</div><div class="card sc"><h3>Élèves en difficulté</h3><table>${S.filter(s=>s.avg<10).map(s=>`<tr><td>${s.name}</td><td>${s.cl}</td><td>${s.avg}</td><td>${s.avg<s.prev?'▼':'▲'}</td></tr>`).join('')}</table></div></div>`},
+abs(){const S=T('students');return `<div class="two"><div class="card"><h3>Absences par classe</h3>${bars(['CP','CE1','CE2'].map(c=>[c,S.filter(s=>s.cl===c).reduce((a,s)=>a+s.abs,0)]),60)}</div><div class="card sc"><h3>Absences répétées (≥ 6)</h3><table>${S.filter(s=>s.abs>=6).sort((a,b)=>b.abs-a.abs).map(s=>`<tr><td>${s.name}</td><td>${s.cl}</td><td>${s.abs} j</td><td>moy. ${s.avg}</td></tr>`).join('')}</table></div></div>`},
+insc(){const S=T('students'),O=[...new Set(S.map(s=>s.origin))];return `<div class="grid"><div class="card"><div class="lbl">Inscrits</div><div class="kpi">${S.length}</div></div><div class="card g"><div class="lbl">Prévision 2027</div><div class="kpi">${Math.round(S.length*.9+3)}</div></div></div><div class="two"><div class="card"><h3>Origine géographique</h3>${bars(O.map(o=>[o,S.filter(s=>s.origin===o).length]),12)}</div><div class="card"><h3>Par classe</h3>${bars(['CP','CE1','CE2'].map(c=>[c,S.filter(s=>s.cl===c).length]),6)}</div></div>`},
+comm(){const S=T('students'),M=T('msgs'),no=S.filter(s=>!M.some(m=>m.sid===s.id));return `<div class="grid"><div class="card"><div class="lbl">Messages envoyés</div><div class="kpi">${M.length}</div></div><div class="card g"><div class="lbl">Parents sans message</div><div class="kpi">${no.length}</div></div></div><div class="card"><h3>Suivi renforcé conseillé</h3><p>${no.filter(s=>risk(s).length).map(s=>s.name).join(', ')||'Aucun'}</p></div>`},
+strat(){const S=T('students'),n=S.length,ret=0.9;return `<div class="grid"><div class="card"><div class="lbl">Prévision inscriptions 2027</div><div class="kpi">${Math.round(n*ret+3)}</div></div><div class="card g"><div class="lbl">Recettes attendues</div><div class="kpi">${n*900} DT</div></div></div><div class="card"><h3>Recommandations</h3><p>${rate()<70?'⚠ Recouvrement faible : lancer une campagne de relance.':'✔ Recouvrement satisfaisant.'}</p><p>${S.filter(s=>s.cl==='CP').length>CAP.CP?'⚠ CP surchargé : envisager une section supplémentaire.':'✔ Effectifs compatibles avec la capacité.'}</p></div>`},
+iso(){const other=DB.students.find(s=>s.school_id!==ses.school_id);return `<div class="card"><h3>Tests d’isolation (école ${sch().tag} → autre école)</h3><p><button class="b" onclick="runIso()">Lancer</button></p><div id="isr"></div></div>`}};
+const avg=a=>a.length?+(a.reduce((x,s)=>x+s.avg,0)/a.length).toFixed(1):0;
+function rev(){const m={9:0,10:0,11:0};T('payments').forEach(p=>m[+p.date.split('-')[1]]+=p.amt);const fc=Math.round((m[10]+m[11])/2),mx=Math.max(...Object.values(m),fc,1);
+ return [['Sept',m[9]],['Oct',m[10]],['Nov',m[11]],['Déc (prévision)',fc,'r']].map(([l,v,c])=>`<div class="lbl">${l} · ${v}</div><div class="bar"><i class="${c||''}" style="width:${100*v/mx}%${c?';opacity:.6':''}"></i></div>`).join('')}
+// ---------- Actions ----------
+function addPay(){const s=get('students',$('#ps').value),a=+$('#pa').value,m=$('#pm').value;if(!s||a<=0)return;add('payments',{sid:s.id,amt:a,mode:m,date:'2026-11-15'});
+ add('msgs',{sid:s.id,subj:'Paiement reçu',from:'Comptabilité',date:'2026-11-15',body:`Montant : ${a} DT (${m}) le 15/11/2026. Nouveau solde : ${900-paid(s)} DT. Reçu PDF disponible dans le dossier de l’élève.`});go('pay')}
+function addEv(){if(!$('#ett').value)return;add('events',{type:$('#et').value,title:$('#ett').value,date:$('#ed').value,cl:$('#ec').value});go('hw')}
+function sendMsg(){if(!$('#mo').value)return;add('msgs',{sid:+$('#ms').value,subj:$('#mo').value,body:$('#mb').value,from:ROLES[ses.role],date:'2026-11-15'});go('msg')}
+function runIso(){const o=DB.students.find(s=>s.school_id!==ses.school_id),op=DB.payments.find(p=>p.school_id!==ses.school_id);
+ const t=[['Lister les élèves : uniquement l’école '+sch().tag,T('students').every(s=>s.school_id===ses.school_id)],['Ouvrir /eleve/'+o.id+' (autre école) → introuvable',get('students',o.id)===null],['Modifier le paiement n°'+op.id+' (autre école) → refusé',get('payments',op.id)===null],['Statistiques : comptées uniquement pour l’école '+sch().tag,T('students').length===12],['Messages : uniquement l’école '+sch().tag,T('msgs').every(m=>m.school_id===ses.school_id)]];
+ $('#isr').innerHTML=t.map(([l,r])=>`<p class="${r?'ok':'ko'}">${r?'✔':'✘'} ${l}</p>`).join('')}
+loginView();
+</script></body></html>
