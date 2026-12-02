@@ -11,135 +11,225 @@ h1,h2,h3{font-family:"Arial Narrow",Impact,Arial,sans-serif;text-transform:upper
 aside{width:230px;background:var(--p);border-right:3px solid var(--r);padding:18px 0;flex-shrink:0}
 aside .brand{padding:0 20px 14px}.who{padding:0 20px 14px;color:var(--mu);font-size:12px;border-bottom:1px solid var(--ln)}
 .who b{color:var(--tx);display:block;font-size:13px}
-nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--mu);padding:11px 20px;font:600 13px "Arial Narrow",Arial;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-left:4px solid transparent}
+nav .sec{padding:14px 20px 4px;color:#5c5c60;font:700 10px Arial;letter-spacing:.22em;text-transform:uppercase}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--mu);padding:9px 20px;font:600 13px "Arial Narrow",Arial;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-left:4px solid transparent}
 nav button:hover{background:var(--p2);color:var(--tx)}nav button.on{color:#fff;background:var(--p2);border-left-color:var(--r)}
 main{flex:1;padding:24px;min-width:0}
 .top{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px;border-bottom:1px solid var(--ln);padding-bottom:10px;flex-wrap:wrap;gap:8px}
 .top h2{font-size:28px}.top h2 i{color:var(--r);font-style:normal}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
-.card{background:var(--p);border:1px solid var(--ln);border-top:3px solid var(--r);padding:14px 16px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:16px}
+.card{background:var(--p);border:1px solid var(--ln);border-top:3px solid var(--r);padding:14px 16px;min-width:0;margin-bottom:14px}
+.grid .card,.two .card{margin-bottom:0}
 .card.g{border-top-color:#555}.kpi{font:900 34px "Arial Narrow",Arial;line-height:1.1}.lbl{color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.12em}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:14px}
 table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:8px;border-bottom:2px solid var(--r)}
 td{padding:8px;border-bottom:1px solid var(--ln)}.sc{overflow-x:auto}
 input,select,textarea,button.b{background:var(--p2);color:var(--tx);border:1px solid #3a3a3e;padding:9px 10px;font:inherit;border-radius:0;width:100%}
 button.b{background:var(--r);border-color:var(--r);font-weight:700;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;width:auto}
-button.b.s{background:none;border-color:#555}button.b:hover{filter:brightness(1.15)}
-.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;align-items:end;margin-bottom:12px}
+button.b.s{background:none;border-color:#555;padding:5px 9px;font-size:12px}button.b:hover{filter:brightness(1.15)}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;align-items:end;margin:10px 0 6px}
+.f label{display:flex;flex-direction:column;gap:3px}
 .tag{display:inline-block;padding:1px 8px;font-size:11px;font-weight:700;text-transform:uppercase;background:#333}.tag.r{background:var(--r)}.tag.o{background:#555}
 .bar{height:14px;background:#2a2a2d;margin:4px 0 10px}.bar i{display:block;height:100%;background:#8d8d92}.bar i.r{background:var(--r)}
-#login{margin:auto;max-width:860px;padding:24px;width:100%}
-.acc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-top:8px}
-.acc button{background:var(--p2);border:1px solid #3a3a3e;color:var(--tx);padding:8px;cursor:pointer;text-align:left;font-size:12px}.acc button:hover{border-color:var(--r)}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.cal div{background:var(--p);min-height:78px;padding:4px;font-size:11px;border:1px solid var(--ln);overflow:hidden}
-.cal .h{min-height:0;color:var(--mu);text-transform:uppercase;text-align:center}.cal em{display:block;font-style:normal;background:var(--r2);margin-top:2px;padding:0 3px;border-left:3px solid var(--r)}.cal em.c{background:#3a3a3e;border-color:#aaa}
+#login{margin:auto;max-width:520px;padding:24px;width:100%}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.cal div{background:var(--p);min-height:78px;padding:4px;font-size:11px;border:1px solid var(--ln);overflow:hidden}
+.cal .h{min-height:0;color:var(--mu);text-transform:uppercase;text-align:center}.cal div.td{border-color:var(--r)}
+.cal em{display:block;font-style:normal;background:var(--r2);margin-top:2px;padding:0 3px;border-left:3px solid var(--r)}.cal em.c{background:#3a3a3e;border-color:#aaa}
+.tt{display:grid;grid-template-columns:repeat(6,minmax(140px,1fr));gap:6px;min-width:860px}
+.tt>div{background:var(--p);border:1px solid var(--ln);padding:6px;min-height:140px}.tt h3{font-size:13px;color:var(--mu);border-bottom:2px solid var(--r);padding-bottom:4px}
+.sl{background:var(--p2);border-left:3px solid var(--r);padding:5px 7px;margin-top:6px;font-size:12px}.sl b{display:block;font-size:13px}.sl small{color:var(--mu);display:block}
 .msg{border-left:4px solid var(--r);background:var(--p2);padding:8px 12px;margin-bottom:8px}
+.err{border-left:4px solid var(--r);background:#2a0d10;padding:8px 12px;margin:8px 0;font-size:13px}
 .ok{color:#9ad39a}.ko{color:var(--r)}
-@media(max-width:760px){#app{flex-direction:column}aside{width:100%;border-right:0;border-bottom:3px solid var(--r)}nav{display:flex;overflow-x:auto}nav button{white-space:nowrap;width:auto;border-left:0;border-bottom:4px solid transparent}nav button.on{border-bottom-color:var(--r)}}
+@media(max-width:760px){#app{flex-direction:column}aside{width:100%;border-right:0;border-bottom:3px solid var(--r)}nav{display:flex;overflow-x:auto}nav .sec{display:none}nav button{white-space:nowrap;width:auto;border-left:0;border-bottom:4px solid transparent}nav button.on{border-bottom-color:var(--r)}main{padding:16px}}
 </style></head><body>
 <div id="app"><div id="login"></div></div>
 <script>
-// ---------- Base de données simulée (chaque ligne porte school_id) ----------
-let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647,R=n=>Math.floor(rnd()*n);
-const SCH=[['Abou El Kacem Chebbi','Pro'],['Ibn Khaldoun','Basic'],['Tahar Haddad','Pro'],['Ibn Sina','Basic'],['Al Farabi','Pro']].map((x,i)=>({id:i+1,name:'École '+x[0],tag:'ABCDE'[i],plan:x[1]}));
-const CAP={CP:5,CE1:4,CE2:4},ROLES={admin:'Administrateur',directeur:'Directeur',enseignant:'Enseignant',comptable:'Comptable',parent:'Parent',eleve:'Élève'};
-const DB={students:[],payments:[],events:[],msgs:[],users:[]};let nid=1;
-const NM=['Amal','Bilel','Chaima','Dhia','Eya','Firas','Ghada','Hedi','Ines','Jawher','Karim','Lina'];
-SCH.forEach(s=>{NM.forEach((n,i)=>{const id=nid++,k=R(4);
- DB.students.push({id,school_id:s.id,name:s.tag+'-'+n,cl:['CP','CE1','CE2'][i%3],fee:900,abs:R(10),avg:+(6+rnd()*12).toFixed(1),prev:+(6+rnd()*12).toFixed(1),origin:['Tunis','Sousse','Ariana'][R(3)]});
- for(let t=0;t<k;t++)DB.payments.push({id:nid++,school_id:s.id,sid:id,amt:300,mode:['Espèces','Virement','Mobile money'][R(3)],date:'2026-'+(9+t)+'-05'});});
- [['Devoir','Maths : exercices p.42','2026-11-18','CP'],['Contrôle','Dictée','2026-11-20','CE1'],['Devoir','Rédaction','2026-11-24','CE2'],['Examen','Examen trimestriel','2026-12-08','CP'],['Examen','Examen trimestriel','2026-12-09','CE1'],['Contrôle','Calcul mental','2026-12-02','CE2'],['Devoir','Lecture chapitre 3','2026-11-27','CE1']].forEach(e=>DB.events.push({id:nid++,school_id:s.id,type:e[0],title:e[1],date:e[2],cl:e[3]}));
- DB.students.filter(x=>x.school_id===s.id).slice(0,4).forEach(x=>DB.msgs.push({id:nid++,school_id:s.id,sid:x.id,subj:'Information',from:'Administration',date:'2026-11-10',body:'Réunion parents le 25/11.'}));
- Object.keys(ROLES).forEach(r=>DB.users.push({school_id:s.id,role:r,email:r+'@'+s.tag.toLowerCase()+'.tn',pw:'Demo#2026',sid:DB.students.find(x=>x.school_id===s.id).id}));
-});
-// ---------- Isolation : l’école vient de la session, jamais de la page ----------
-let ses=null;
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let tok=null;
-const api=async(p,o={})=>{const r=await fetch('/api'+p,{method:o.method||'GET',headers:{'Content-Type':'application/json',...(tok&&{Authorization:'Bearer '+tok})},body:o.body?JSON.stringify(o.body):undefined});const d=await r.json().catch(()=>null);if(!r.ok)throw new Error((d&&d.error)||'Erreur '+r.status);return d};
-async function load(){const sid=ses.school_id,pr=['admin','comptable','directeur','parent'].includes(ses.role);
- const[st,pa,ev,ms]=await Promise.all([api('/students'),pr?api('/payments'):[],api('/events'),api('/messages')]);
- DB.students=st.map(s=>({id:s.id,school_id:sid,matricule:s.matricule,name:s.name,cl:s.cl,fee:s.fee,abs:s.abs_count,avg:+s.avg_grade,prev:+s.prev_avg,origin:s.origin}));
- DB.payments=pa.filter(p=>st.some(s=>s.id===p.student_id)).map(p=>({id:p.id,school_id:sid,sid:p.student_id,amt:p.amt,mode:p.mode,date:p.date}));
- DB.events=ev.map(e=>({id:e.id,school_id:sid,type:e.type,title:e.title,cl:e.cl,date:e.date}));
- DB.msgs=ms.map(m=>({id:m.id,school_id:sid,sid:m.student_id,subj:m.subject,body:m.body,from:m.sender,date:String(m.created_at).slice(0,10)}))}
-const T=t=>DB[t].filter(x=>x.school_id===ses.school_id);          // filtre unique
-const get=(t,id)=>T(t).find(x=>x.id==id)||null;                    // « introuvable » si autre école
-const add=(t,o)=>{const r={id:nid++,school_id:ses.school_id,...o};DB[t].push(r);return r};
+// =====================================================================
+// SCOLARIS – interface. Toutes les données viennent de l'API ; l'école
+// est déterminée par le jeton côté serveur (jamais par la page).
+// =====================================================================
+const ROLES={admin:'Administrateur',directeur:'Directeur',enseignant:'Enseignant',comptable:'Comptable',parent:'Parent',eleve:'Élève'};
+const DAYS=['','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+const STAFF=['admin','directeur','enseignant','comptable'];
+let ses=null,tok=null,DB={},cur='',edit={},ttSel={mode:'class',id:null};
+const today=new Date(),TODAY=today.toISOString().slice(0,10);
+let cal={y:today.getFullYear(),m:today.getMonth()};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s),val=id=>($('#'+id)||{}).value;
+const api=async(p,o={})=>{const r=await fetch('/api'+p,{method:o.method||'GET',headers:{'Content-Type':'application/json',...(tok&&{Authorization:'Bearer '+tok})},body:o.body?JSON.stringify(o.body):undefined});const d=await r.json().catch(()=>null);
+ if(r.status===401&&tok){logout('Session expirée, reconnectez-vous.');throw new Error('Session expirée')}if(!r.ok)throw new Error((d&&d.error)||'Erreur '+r.status);return d};
+const has=(...r)=>r.includes(ses.role),own=()=>has('parent','eleve');
+async function load(){
+ const g=(ok,p)=>ok?api(p):Promise.resolve([]);
+ const[st,pa,ev,ms,cl,su,te,ro,tt]=await Promise.all([api('/students'),g(has('admin','comptable','directeur','parent'),'/payments'),api('/events'),api('/messages'),
+  g(has(...STAFF),'/classes'),g(has(...STAFF),'/subjects'),g(has('admin','directeur','enseignant'),'/teachers'),g(has('admin','directeur','enseignant'),'/rooms'),g(!has('comptable'),'/timetable')]);
+ DB={students:st.map(s=>({...s,abs:s.abs_count,avg:+s.avg_grade,prev:+s.prev_avg})),payments:pa.map(p=>({...p,sid:p.student_id})),events:ev,
+  msgs:ms.map(m=>({id:m.id,sid:m.student_id,subj:m.subject,body:m.body,from:m.sender,date:String(m.created_at).slice(0,10)})),classes:cl,subjects:su,teachers:te,rooms:ro,tt}}
+const T=t=>DB[t]||[];
+const get=(t,id)=>T(t).find(x=>x.id==id)||null;
 const paid=s=>T('payments').filter(p=>p.sid===s.id).reduce((a,p)=>a+p.amt,0);
-const me=()=>get('students',ses.sid);
-const sch=()=>SCH.find(s=>s.id===ses.school_id);
-const MENU={admin:['dash','fin','ped','abs','insc','comm','risk','strat','stu','pay','hw','cal','msg','iso'],directeur:['dash','fin','ped','abs','insc','comm','risk','strat','stu','hw','cal','msg'],enseignant:['stu','hw','cal','msg'],comptable:['pay','stu','msg'],parent:['child','hw','cal','msg'],eleve:['child','hw','cal']};
-const LAB={dash:'Tableau de bord',stu:'Élèves',pay:'Paiements',hw:'Devoirs & contrôles',cal:'Calendrier',msg:'Messagerie',risk:'Alertes précoces',iso:'Test d’isolation',strat:'Stratégie',fin:'Financier',ped:'Pédagogique',abs:'Absences',insc:'Inscriptions',comm:'Communications',child:'Mon suivi'};
-let cur='',month=10;
-const $=s=>document.querySelector(s),H=(a,...v)=>a.reduce((x,y,i)=>x+(v[i-1]??'')+y);
-// ---------- Connexion ----------
+const fee=s=>s.fee||900,me=()=>get('students',ses.sid);
+const CLS=()=>T('classes').length?T('classes').map(c=>c.name):[...new Set(T('students').map(s=>s.cl))].sort();
+const opts=(a,sel)=>a.map(x=>Array.isArray(x)?`<option value="${esc(x[0])}"${x[0]==sel?' selected':''}>${esc(x[1])}</option>`:`<option${x==sel?' selected':''}>${esc(x)}</option>`).join('');
+// Menu par rôle (les entrées commençant par « | » sont des titres de section)
+const BI=['|Pilotage','dash','fin','ped','abs','rh','insc','comm','occ','risk','strat'],GES=['|Gestion','stu','cls','sub','tea','room','tt'];
+const MENU={admin:[...BI,...GES,'pay','|Vie scolaire','hw','cal','msg','|Sécurité','iso'],directeur:[...BI,...GES,'|Vie scolaire','hw','cal','msg'],
+ enseignant:['stu','tt','hw','cal','msg'],comptable:['pay','stu','msg'],parent:['child','tt','hw','cal','msg'],eleve:['child','tt','hw','cal']};
+const LAB={dash:'Tableau de bord',fin:'Financier',ped:'Pédagogique',abs:'Absences',rh:'Enseignants RH',insc:'Inscriptions',comm:'Communications',occ:'Salles occupation',risk:'Alertes précoces',strat:'Stratégie prévisions',
+ stu:'Élèves',cls:'Classes',sub:'Matières',tea:'Enseignants',room:'Salles',tt:'Emploi du temps',pay:'Paiements',hw:'Devoirs & contrôles',cal:'Calendrier scolaire',msg:'Messagerie',iso:'Test d’isolation',child:'Mon suivi'};
+
+// ---------- Connexion (aucun compte affiché : les identifiants sont dans le document remis) ----------
 function loginView(msg=''){$('#app').innerHTML=`<div id="login"><div class="brand" style="font-size:44px">SCOLA<b>RIS</b></div>
 <p style="color:var(--mu);margin:4px 0 18px">Plateforme SaaS de gestion scolaire · multi-écoles · multi-profils</p>
-<div class="card"><h3>Connexion</h3><div class="f" style="margin-top:10px"><label class="lbl">E-mail<input id="em" value=""></label><label class="lbl">Mot de passe<input id="pw" type="password"></label><button class="b" onclick="login()">Entrer</button></div><div class="ko">${msg}</div>
-${SCH.map(s=>`<p class="lbl" style="margin:12px 0 0">${s.name} (école ${s.tag})</p><div class="acc">${Object.keys(ROLES).map(r=>`<button onclick="fill('${r}@${s.tag.toLowerCase()}.tn')"><b>${ROLES[r]}</b><br>${r}@${s.tag.toLowerCase()}.tn</button>`).join('')}</div>`).join('')}
-<p class="lbl" style="margin-top:12px">Mot de passe de démonstration : Demo#2026</p></div></div>`}
-function fill(e){$('#em').value=e;$('#pw').value='Demo#2026'}
-async function login(){const em=$('#em').value.trim();try{const d=await api('/login',{method:'POST',body:{email:em,password:$('#pw').value}});tok=d.token;const p=JSON.parse(atob(tok.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));ses={school_id:p.school_id,role:p.role,sid:p.sid,email:em};await load();cur=MENU[ses.role][0];shell()}catch(e){loginView(e.message)}}
-function shell(){$('#app').innerHTML=`<aside><div class="brand">SCOLA<b>RIS</b></div><div class="who"><b>${sch().name}</b>${ROLES[ses.role]} · ${ses.email}<br>Plan ${sch().plan}</div><nav>${MENU[ses.role].map(k=>`<button id="n_${k}" onclick="go('${k}')">${LAB[k]}</button>`).join('')}<button onclick="ses=null;loginView()">⟵ Déconnexion</button></nav></aside><main id="main"></main>`;go(cur)}
-function go(k){cur=k;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='n_'+k));const t=LAB[k];$('#main').innerHTML=`<div class="top"><h2>${t.split(' ')[0]} <i>${t.split(' ').slice(1).join(' ')||'/'}</i></h2><span class="lbl">${sch().name} · ${new Date('2026-11-15').toLocaleDateString('fr-FR',{dateStyle:'long'})}</span></div><div id="v"></div>`;$('#v').innerHTML=V[k]()}
-// ---------- Vues ----------
-const rate=()=>{const S=T('students');const due=S.length*900;return Math.round(100*S.reduce((a,s)=>a+paid(s),0)/due)};
-const risk=s=>{const r=[];if(s.abs>=6)r.push('Absences répétées');if(s.avg<10)r.push('Échec probable');if(s.avg<s.prev-2)r.push('Baisse des résultats');if(paid(s)<=300)r.push('Risque d’impayé');return r};
-const bars=(rows,max)=>rows.map(([l,v,c])=>`<div class="lbl">${l} · ${v}</div><div class="bar"><i class="${c||''}" style="width:${Math.min(100,100*v/max)}%"></i></div>`).join('');
-const V={
-dash(){const S=T('students'),P=T('payments'),late=S.filter(s=>paid(s)<900),rk=S.filter(s=>risk(s).length>=2);
- const cls=['CP','CE1','CE2'].map(c=>[c+' (cap. '+CAP[c]+')',S.filter(s=>s.cl===c).length,S.filter(s=>s.cl===c).length>CAP[c]?'r':'']);
- return `<div class="grid"><div class="card"><div class="lbl">Élèves</div><div class="kpi">${S.length}</div></div><div class="card g"><div class="lbl">Taux de recouvrement</div><div class="kpi">${rate()}%</div></div><div class="card"><div class="lbl">Parents en retard</div><div class="kpi">${late.length}</div></div><div class="card g"><div class="lbl">Élèves à risque</div><div class="kpi">${rk.length}</div></div></div>
- <div class="two"><div class="card"><h3>Effectifs vs capacité</h3>${bars(cls,6)}<p class="lbl">Rouge = classe surchargée</p></div>
- <div class="card"><h3>Recettes mensuelles (DT)</h3>${rev()}</div>
- <div class="card"><h3>Moyenne par classe</h3>${bars(['CP','CE1','CE2'].map(c=>{const x=S.filter(s=>s.cl===c);return[c,+(x.reduce((a,s)=>a+s.avg,0)/x.length).toFixed(1)]}),20)}</div>
- <div class="card"><h3>Absences vs résultats</h3><p class="lbl">Élèves ≥ 6 absences : moyenne ${avg(S.filter(s=>s.abs>=6))} · autres : ${avg(S.filter(s=>s.abs<6))}</p>${bars([['Moy. ≥ 6 abs.',avg(S.filter(s=>s.abs>=6)),'r'],['Moy. < 6 abs.',avg(S.filter(s=>s.abs<6))]],20)}</div></div>`},
-stu(){const S=ses.role==='parent'||ses.role==='eleve'?[me()]:T('students'),fin=['admin','comptable','directeur'].includes(ses.role),adm=ses.role==='admin',ed=['admin','enseignant'].includes(ses.role);
- return `${adm?`<div class="card" style="margin-bottom:14px"><h3>Nouvel élève</h3><div class="f" style="margin-top:8px"><input id="sn" placeholder="Nom complet"><select id="sc"><option>CP</option><option>CE1</option><option>CE2</option></select><input id="so" placeholder="Origine" value="Tunis"><button class="b" onclick="addStu()">Ajouter</button></div></div>`:''}<div class="card sc"><table><tr><th>Matricule</th><th>Nom</th><th>Classe</th><th>Moy.</th><th>Abs.</th>${fin?'<th>Solde</th>':''}${ed?'<th></th>':''}</tr>${S.map(s=>`<tr><td>${s.matricule}</td><td>${esc(s.name)}</td><td>${s.cl}</td><td>${s.avg}</td><td>${s.abs}</td>${fin?`<td>${900-paid(s)} DT</td>`:''}${ed?`<td><button class="b s" onclick="editStu(${s.id})">Notes</button>${adm?` <button class="b s" onclick="delStu(${s.id})">Suppr.</button>`:''}</td>`:''}</tr>`).join('')}</table></div>`},
-pay(){const S=T('students'),can=['admin','comptable'].includes(ses.role);
- return `${can?`<div class="card" style="margin-bottom:14px"><h3>Nouveau paiement</h3><div class="f" style="margin-top:8px"><select id="ps">${S.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}</select><input id="pa" type="number" value="300"><select id="pm"><option>Espèces</option><option>Virement</option><option>Mobile money</option></select><button class="b" onclick="addPay()">Enregistrer</button></div><div class="lbl">Un reçu et un message automatique sont envoyés au parent.</div></div>`:''}
- <div class="card sc"><table><tr><th>Date</th><th>Élève</th><th>Montant</th><th>Mode</th></tr>${T('payments').slice().reverse().map(p=>`<tr><td>${p.date}</td><td>${get('students',p.sid).name}</td><td>${p.amt} DT</td><td>${p.mode}</td></tr>`).join('')}</table></div>
- <h3 style="margin:16px 0 8px">Impayés</h3><div class="card sc"><table>${S.filter(s=>paid(s)<900).map(s=>`<tr><td>${s.name}</td><td>Reste ${900-paid(s)} DT</td><td><span class="tag ${paid(s)<=300?'r':'o'}">${paid(s)<=300?'critique':'à relancer'}</span></td></tr>`).join('')}</table></div>`},
-hw(){const can=['admin','enseignant'].includes(ses.role),E=T('events').filter(e=>ses.role==='parent'||ses.role==='eleve'?e.cl===me().cl:true).sort((a,b)=>a.date.localeCompare(b.date));
- return `${can?`<div class="card" style="margin-bottom:14px"><h3>Publier</h3><div class="f" style="margin-top:8px"><select id="et"><option>Devoir</option><option>Contrôle</option><option>Examen</option></select><input id="ett" placeholder="Titre"><select id="ec"><option>CP</option><option>CE1</option><option>CE2</option></select><input id="ed" type="date" value="2026-11-30"><button class="b" onclick="addEv()">Publier</button></div></div>`:''}
- <div class="card sc"><table><tr><th>Date</th><th>Type</th><th>Titre</th><th>Classe</th></tr>${E.map(e=>`<tr><td>${e.date}</td><td><span class="tag ${e.type==='Examen'?'r':'o'}">${e.type}</span></td><td>${esc(e.title)}</td><td>${e.cl}</td>${can?`<td><button class="b s" onclick="delEv(${e.id})">Suppr.</button></td>`:''}</tr>`).join('')}</table></div>`},
-cal(){const E=T('events').filter(e=>ses.role==='parent'||ses.role==='eleve'?e.cl===me().cl:true),y=2026,first=(new Date(y,month,1).getDay()+6)%7,n=new Date(y,month+1,0).getDate();let c=['L','M','M','J','V','S','D'].map(d=>`<div class="h">${d}</div>`).join('')+'<div></div>'.repeat(first);
- for(let d=1;d<=n;d++){const ds=`${y}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;c+=`<div><b>${d}</b>${E.filter(e=>e.date===ds).map(e=>`<em class="${e.type==='Devoir'?'':'c'}">${e.type[0]}·${e.cl} ${e.title}</em>`).join('')}</div>`}
- return `<div class="f" style="max-width:340px"><button class="b s" onclick="month=Math.max(9,month-1);go('cal')">◀</button><b style="text-align:center">${new Date(y,month,1).toLocaleDateString('fr-FR',{month:'long'}).toUpperCase()}</b><button class="b s" onclick="month=Math.min(11,month+1);go('cal')">▶</button></div><div class="cal">${c}</div><p class="lbl">D = devoir · C = contrôle · E = examen</p>`},
-msg(){const can=['admin','enseignant'].includes(ses.role),M=T('msgs').filter(m=>['parent','eleve'].includes(ses.role)?m.sid===ses.sid:true).slice().reverse();
- return `${can?`<div class="card" style="margin-bottom:14px"><h3>Nouveau message</h3><div class="f" style="margin-top:8px"><select id="ms">${T('students').map(s=>`<option value="${s.id}">Parent de ${s.name}</option>`).join('')}</select><input id="mo" placeholder="Objet"><input id="mb" placeholder="Message"><button class="b" onclick="sendMsg()">Envoyer</button></div><div class="lbl">Un message envoyé est immuable (ni modifiable, ni supprimable).</div></div>`:''}
- ${M.map(m=>`<div class="msg"><b>${esc(m.subj)}</b> <span class="lbl">· ${m.date} · ${m.from}</span><br>${esc(m.body)}</div>`).join('')||'<p class="lbl">Aucun message.</p>'}`},
-child(){const s=me(),P=T('payments').filter(p=>p.sid===s.id);
- return `<div class="grid"><div class="card"><div class="lbl">Élève</div><div class="kpi" style="font-size:24px">${s.name}</div>${s.cl}</div><div class="card g"><div class="lbl">Moyenne générale</div><div class="kpi">${s.avg}</div></div><div class="card"><div class="lbl">Absences</div><div class="kpi">${s.abs}</div></div>${ses.role==='parent'?`<div class="card g"><div class="lbl">Solde restant</div><div class="kpi">${900-paid(s)} DT</div></div>`:''}</div>${ses.role==='parent'?`<div class="card sc"><h3>Paiements</h3><table>${P.map(p=>`<tr><td>${p.date}</td><td>${p.amt} DT</td><td>${p.mode}</td><td><span class="tag">reçu PDF</span></td></tr>`).join('')}</table></div>`:''}`},
-risk(){const S=T('students').filter(s=>risk(s).length).sort((a,b)=>risk(b).length-risk(a).length);
- return `<div class="card sc"><table><tr><th>Élève</th><th>Classe</th><th>Signaux</th><th>Niveau</th></tr>${S.map(s=>`<tr><td>${s.name}</td><td>${s.cl}</td><td>${risk(s).join(' · ')}</td><td><span class="tag ${risk(s).length>=2?'r':'o'}">${risk(s).length>=2?'élevé':'surveillance'}</span></td></tr>`).join('')}</table></div>`},
-fin(){const S=T('students'),att=S.length*900,enc=S.reduce((a,s)=>a+paid(s),0);return `<div class="grid"><div class="card"><div class="lbl">Attendu (DT)</div><div class="kpi">${att}</div></div><div class="card g"><div class="lbl">Encaissé</div><div class="kpi">${enc}</div></div><div class="card"><div class="lbl">Reste</div><div class="kpi">${att-enc}</div></div><div class="card g"><div class="lbl">Recouvrement</div><div class="kpi">${rate()}%</div></div></div><div class="two"><div class="card"><h3>Recettes mensuelles</h3>${rev()}</div><div class="card sc"><h3>Retards de paiement</h3><table>${S.filter(s=>paid(s)<900).sort((a,b)=>paid(a)-paid(b)).map(s=>`<tr><td>${s.name}</td><td>${900-paid(s)} DT</td></tr>`).join('')}</table></div></div>`},
-ped(){const S=T('students');return `<div class="grid"><div class="card"><div class="lbl">Taux de réussite</div><div class="kpi">${Math.round(100*S.filter(s=>s.avg>=10).length/S.length)}%</div></div><div class="card g"><div class="lbl">Taux d’échec</div><div class="kpi">${Math.round(100*S.filter(s=>s.avg<10).length/S.length)}%</div></div></div><div class="two"><div class="card"><h3>Moyenne par classe</h3>${bars(['CP','CE1','CE2'].map(c=>[c,avg(S.filter(s=>s.cl===c))]),20)}</div><div class="card sc"><h3>Élèves en difficulté</h3><table>${S.filter(s=>s.avg<10).map(s=>`<tr><td>${s.name}</td><td>${s.cl}</td><td>${s.avg}</td><td>${s.avg<s.prev?'▼':'▲'}</td></tr>`).join('')}</table></div></div>`},
-abs(){const S=T('students');return `<div class="two"><div class="card"><h3>Absences par classe</h3>${bars(['CP','CE1','CE2'].map(c=>[c,S.filter(s=>s.cl===c).reduce((a,s)=>a+s.abs,0)]),60)}</div><div class="card sc"><h3>Absences répétées (≥ 6)</h3><table>${S.filter(s=>s.abs>=6).sort((a,b)=>b.abs-a.abs).map(s=>`<tr><td>${s.name}</td><td>${s.cl}</td><td>${s.abs} j</td><td>moy. ${s.avg}</td></tr>`).join('')}</table></div></div>`},
-insc(){const S=T('students'),O=[...new Set(S.map(s=>s.origin))];return `<div class="grid"><div class="card"><div class="lbl">Inscrits</div><div class="kpi">${S.length}</div></div><div class="card g"><div class="lbl">Prévision 2027</div><div class="kpi">${Math.round(S.length*.9+3)}</div></div></div><div class="two"><div class="card"><h3>Origine géographique</h3>${bars(O.map(o=>[o,S.filter(s=>s.origin===o).length]),12)}</div><div class="card"><h3>Par classe</h3>${bars(['CP','CE1','CE2'].map(c=>[c,S.filter(s=>s.cl===c).length]),6)}</div></div>`},
-comm(){const S=T('students'),M=T('msgs'),no=S.filter(s=>!M.some(m=>m.sid===s.id));return `<div class="grid"><div class="card"><div class="lbl">Messages envoyés</div><div class="kpi">${M.length}</div></div><div class="card g"><div class="lbl">Parents sans message</div><div class="kpi">${no.length}</div></div></div><div class="card"><h3>Suivi renforcé conseillé</h3><p>${no.filter(s=>risk(s).length).map(s=>s.name).join(', ')||'Aucun'}</p></div>`},
-strat(){const S=T('students'),n=S.length,ret=0.9;return `<div class="grid"><div class="card"><div class="lbl">Prévision inscriptions 2027</div><div class="kpi">${Math.round(n*ret+3)}</div></div><div class="card g"><div class="lbl">Recettes attendues</div><div class="kpi">${n*900} DT</div></div></div><div class="card"><h3>Recommandations</h3><p>${rate()<70?'⚠ Recouvrement faible : lancer une campagne de relance.':'✔ Recouvrement satisfaisant.'}</p><p>${S.filter(s=>s.cl==='CP').length>CAP.CP?'⚠ CP surchargé : envisager une section supplémentaire.':'✔ Effectifs compatibles avec la capacité.'}</p></div>`},
-iso(){const other=DB.students.find(s=>s.school_id!==ses.school_id);return `<div class="card"><h3>Tests d’isolation (école ${sch().tag} → autre école)</h3><p><button class="b" onclick="runIso()">Lancer</button></p><div id="isr"></div></div>`}};
-const avg=a=>a.length?+(a.reduce((x,s)=>x+s.avg,0)/a.length).toFixed(1):0;
-function rev(){const m={9:0,10:0,11:0};T('payments').forEach(p=>m[+p.date.split('-')[1]]+=p.amt);const fc=Math.round((m[10]+m[11])/2),mx=Math.max(...Object.values(m),fc,1);
- return [['Sept',m[9]],['Oct',m[10]],['Nov',m[11]],['Déc (prévision)',fc,'r']].map(([l,v,c])=>`<div class="lbl">${l} · ${v}</div><div class="bar"><i class="${c||''}" style="width:${100*v/mx}%${c?';opacity:.6':''}"></i></div>`).join('')}
-// ---------- Actions ----------
+<div class="card"><h3>Connexion</h3><form class="f" style="grid-template-columns:1fr" onsubmit="login();return false">
+<label class="lbl">E-mail<input id="em" autocomplete="username" required></label><label class="lbl">Mot de passe<input id="pw" type="password" autocomplete="current-password" required></label>
+<button class="b">Entrer</button></form><div class="ko">${esc(msg)}</div></div>
+<p class="lbl">Connexion sécurisée HTTPS · mots de passe hachés (bcrypt)</p></div>`}
+async function login(){const em=val('em').trim();try{const d=await api('/login',{method:'POST',body:{email:em,password:val('pw')}});tok=d.token;
+ const p=JSON.parse(atob(tok.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));ses={school_id:p.school_id,role:p.role,sid:p.sid,email:em,school:d.school||{name:'École',plan:''}};
+ await load();cur=MENU[ses.role].find(k=>k[0]!=='|');shell()}catch(e){tok=null;loginView(e.message)}}
+function logout(m=''){tok=null;ses=null;DB={};loginView(m)}
+function shell(){$('#app').innerHTML=`<aside><div class="brand">SCOLA<b>RIS</b></div><div class="who"><b>${esc(ses.school.name)}</b>${ROLES[ses.role]} · ${esc(ses.email)}<br>Plan ${esc(ses.school.plan)}</div>
+<nav>${MENU[ses.role].map(k=>k[0]==='|'?`<div class="sec">${k.slice(1)}</div>`:`<button id="n_${k}" onclick="go('${k}')">${LAB[k]}</button>`).join('')}<button onclick="logout()">⟵ Déconnexion</button></nav></aside><main id="main"></main>`;go(cur)}
+function go(k){cur=k;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='n_'+k));const t=LAB[k].split(' ');
+ $('#main').innerHTML=`<div class="top"><h2>${t[0]} <i>${t.slice(1).join(' ')||'/'}</i></h2><span class="lbl">${esc(ses.school.name)} · ${today.toLocaleDateString('fr-FR',{dateStyle:'long'})}</span></div><div id="v"></div>`;
+ $('#v').innerHTML=V[k]()}
+const refresh=async k=>{await load();go(k||cur)};
 const run=async f=>{try{await f()}catch(e){alert(e.message)}};
-function addPay(){run(async()=>{await api('/payments',{method:'POST',body:{student_id:+$('#ps').value,amt:+$('#pa').value,mode:$('#pm').value}});await load();go('pay')})}
-function addEv(){if(!$('#ett').value)return;run(async()=>{await api('/events',{method:'POST',body:{type:$('#et').value,title:$('#ett').value,cl:$('#ec').value,date:$('#ed').value}});await load();go('hw')})}
-function delEv(id){if(confirm('Supprimer cet élément ?'))run(async()=>{await api('/events/'+id,{method:'DELETE'});await load();go('hw')})}
-function sendMsg(){if(!$('#mo').value)return;run(async()=>{await api('/messages',{method:'POST',body:{student_id:+$('#ms').value,subject:$('#mo').value,body:$('#mb').value}});await load();go('msg')})}
-function addStu(){if(!$('#sn').value)return;run(async()=>{await api('/students',{method:'POST',body:{name:$('#sn').value,cl:$('#sc').value,origin:$('#so').value}});await load();go('stu')})}
-function editStu(id){const s=get('students',id),n=prompt('Moyenne (0-20)',s.avg);if(n===null)return;const a=prompt('Absences',s.abs);if(a===null)return;run(async()=>{await api('/students/'+id,{method:'PUT',body:{avg_grade:+n,abs_count:+a}});await load();go('stu')})}
-function delStu(id){if(confirm('Supprimer cet élève ?'))run(async()=>{await api('/students/'+id,{method:'DELETE'});await load();go('stu')})}
-async function runIso(){const o=ses.school_id===1?13:1,out=[];
+
+// ---------- Indicateurs ----------
+const avg=a=>a.length?+(a.reduce((x,s)=>x+s.avg,0)/a.length).toFixed(1):0;
+const due=()=>T('students').reduce((a,s)=>a+fee(s),0);
+const rate=()=>{const d=due();return d?Math.round(100*T('students').reduce((a,s)=>a+paid(s),0)/d):0};
+const risk=s=>{const r=[];if(s.abs>=6)r.push('Absences répétées');if(s.avg<10)r.push('Échec probable');if(s.avg<s.prev-2)r.push('Baisse des résultats');if(paid(s)<=fee(s)/3)r.push('Risque d’impayé');return r};
+const bars=(rows,max)=>rows.map(([l,v,c])=>`<div class="lbl">${esc(l)} · ${v}</div><div class="bar"><i class="${c||''}" style="width:${max?Math.min(100,100*v/max):0}%"></i></div>`).join('')||'<p class="lbl">Aucune donnée.</p>';
+const kpi=(l,v,g)=>`<div class="card${g?' g':''}"><div class="lbl">${l}</div><div class="kpi">${v}</div></div>`;
+const capOf=c=>(T('classes').find(k=>k.name===c)||{}).capacity;
+function rev(){const m={};T('payments').forEach(p=>{const k=p.date.slice(0,7);m[k]=(m[k]||0)+p.amt});const ks=Object.keys(m).sort().slice(-4),last=ks.slice(-2).map(k=>m[k]),fc=last.length?Math.round(last.reduce((a,b)=>a+b,0)/last.length):0,mx=Math.max(...ks.map(k=>m[k]),fc,1);
+ return bars([...ks.map(k=>[new Date(k+'-01').toLocaleDateString('fr-FR',{month:'short',year:'2-digit'}),m[k]]),['Mois suivant (prévision)',fc,'r']],mx)}
+// Tableaux de bord calculés côté serveur (SQL + RLS) : chargés à la demande
+function dashAsync(name,render){api('/dashboards/'+name).then(d=>{if(cur&&$('#dz'))$('#dz').innerHTML=render(d)}).catch(e=>$('#dz')&&($('#dz').innerHTML=`<div class="err">${esc(e.message)}</div>`));return '<div id="dz"><p class="lbl">Chargement…</p></div>'}
+
+// ---------- CRUD générique : classes, matières, enseignants, salles ----------
+const ENT={
+ cls:{t:'classes',one:'classe',cols:[['Classe',r=>esc(r.name)],['Niveau',r=>esc(r.level)],['Capacité',r=>r.capacity],['Effectif',r=>`${r.effectif}/${r.capacity} ${r.effectif>=r.capacity?'<span class="tag r">complète</span>':''}`]],
+  form:[['name','Nom (ex. CM1)','text'],['level','Niveau','text'],['capacity','Capacité','number']]},
+ sub:{t:'subjects',one:'matière',cols:[['Matière',r=>esc(r.name)],['Coefficient',r=>+r.coef]],form:[['name','Matière','text'],['coef','Coefficient','number']]},
+ tea:{t:'teachers',one:'enseignant',cols:[['Nom',r=>esc(r.name)],['Matière',r=>esc(r.subject||'—')],['Charge',r=>`${r.hours} h / ${r.max_hours} h ${r.hours>r.max_hours?'<span class="tag r">surcharge</span>':r.hours<r.max_hours/2?'<span class="tag o">sous-charge</span>':''}`]],
+  form:[['name','Nom','text'],['subject_id','Matière','subject'],['max_hours','Heures max / semaine','number']]},
+ room:{t:'rooms',one:'salle',cols:[['Salle',r=>esc(r.name)],['Places',r=>r.capacity],['Occupation',r=>`${r.hours} h / semaine`]],form:[['name','Nom','text'],['capacity','Places','number']]}};
+function crud(k){const E=ENT[k],adm=has('admin'),e=edit[k]||{};
+ const field=([n,l,ty])=>`<label class="lbl">${l}${ty==='subject'?`<select id="f_${n}"><option value="">—</option>${opts(T('subjects').map(s=>[s.id,s.name]),e[n])}</select>`:`<input id="f_${n}" type="${ty}" ${ty==='number'?'step="any" min="0"':''} value="${esc(e[n]??'')}">`}</label>`;
+ return `${adm?`<div class="card"><h3>${e.id?'Modifier':'Ajouter'} : ${E.one}</h3><div class="f">${E.form.map(field).join('')}<button class="b" onclick="saveEnt('${k}')">${e.id?'Enregistrer':'Ajouter'}</button>${e.id?`<button class="b s" onclick="edit.${k}=null;go('${k}')">Annuler</button>`:''}</div></div>`:''}
+ <div class="card sc"><table><tr>${E.cols.map(c=>`<th>${c[0]}</th>`).join('')}${adm?'<th></th>':''}</tr>${T(E.t).map(r=>`<tr>${E.cols.map(c=>`<td>${c[1](r)}</td>`).join('')}${adm?`<td style="white-space:nowrap"><button class="b s" onclick="editEnt('${k}',${r.id})">Modifier</button> <button class="b s" onclick="delEnt('${k}',${r.id})">Suppr.</button></td>`:''}</tr>`).join('')}</table>
+ ${T(E.t).length?'':'<p class="lbl">Aucun élément.</p>'}</div><p class="lbl">Suppression logique et journalisée. Un élément encore utilisé ne peut pas être supprimé.</p>`}
+function editEnt(k,id){edit[k]={...get(ENT[k].t,id)};go(k);scrollTo(0,0)}
+function saveEnt(k){const E=ENT[k],e=edit[k]||{},b={};E.form.forEach(([n,,ty])=>{const v=val('f_'+n);b[n]=ty==='number'?(v===''?undefined:+v):ty==='subject'?(v?+v:null):v});
+ run(async()=>{await api('/'+E.t+(e.id?'/'+e.id:''),{method:e.id?'PUT':'POST',body:b});edit[k]=null;await refresh(k)})}
+function delEnt(k,id){if(confirm('Supprimer cet élément ?'))run(async()=>{await api('/'+ENT[k].t+'/'+id,{method:'DELETE'});await refresh(k)})}
+
+// ---------- Vues ----------
+const V={
+dash(){const S=T('students'),late=S.filter(s=>paid(s)<fee(s)),rk=S.filter(s=>risk(s).length>=2),C=T('classes');
+ const cls=C.map(c=>[`${c.name} (${c.effectif}/${c.capacity})`,c.effectif,c.effectif>=c.capacity?'r':'']),over=C.filter(c=>c.effectif>=c.capacity),under=C.filter(c=>c.effectif<c.capacity/2);
+ return `<div class="grid">${kpi('Élèves',S.length)}${kpi('Enseignants',T('teachers').length,1)}${kpi('Classes',C.length)}${kpi('Recouvrement',rate()+'%',1)}${kpi('Parents en retard',late.length)}${kpi('Élèves à risque',rk.length,1)}</div>
+ <div class="two"><div class="card"><h3>Effectifs vs capacité</h3>${bars(cls,Math.max(...C.map(c=>c.capacity),1))}<p class="lbl">${over.length?'⚠ Classe(s) pleine(s) : '+over.map(c=>esc(c.name)).join(', '):'✔ Aucune classe surchargée'}${under.length?' · Sous-remplie(s) : '+under.map(c=>esc(c.name)).join(', '):''}</p></div>
+ <div class="card"><h3>Recettes mensuelles (DT)</h3>${rev()}</div>
+ <div class="card"><h3>Moyenne par classe</h3>${bars(CLS().map(c=>[c,avg(S.filter(s=>s.cl===c))]),20)}</div>
+ <div class="card"><h3>Absences vs résultats</h3><p class="lbl">Élèves ≥ 6 absences : moyenne ${avg(S.filter(s=>s.abs>=6))} · autres : ${avg(S.filter(s=>s.abs<6))}</p>${bars([['Moy. ≥ 6 abs.',avg(S.filter(s=>s.abs>=6)),'r'],['Moy. < 6 abs.',avg(S.filter(s=>s.abs<6))]],20)}</div></div>`},
+stu(){const S=own()?[me()].filter(Boolean):T('students'),fin=has('admin','comptable','directeur'),adm=has('admin'),ed=has('admin','enseignant');
+ return `${adm?`<div class="card"><h3>Nouvel élève</h3><div class="f"><input id="sn" placeholder="Nom complet"><select id="sc">${opts(CLS().map(c=>[c,`${c}${capOf(c)?` (${T('students').filter(s=>s.cl===c).length}/${capOf(c)})`:''}`]))}</select><input id="so" placeholder="Origine" value="Tunis"><button class="b" onclick="addStu()">Ajouter</button></div></div>`:''}
+ <div class="card sc"><table><tr><th>Matricule</th><th>Nom</th><th>Classe</th><th>Moy.</th><th>Abs.</th>${fin?'<th>Solde</th>':''}${ed?'<th></th>':''}</tr>${S.map(s=>`<tr><td>${esc(s.matricule)}</td><td>${esc(s.name)}</td><td>${esc(s.cl)}</td><td>${s.avg}</td><td>${s.abs}</td>${fin?`<td>${fee(s)-paid(s)} DT</td>`:''}${ed?`<td style="white-space:nowrap"><button class="b s" onclick="editStu(${s.id})">${adm?'Modifier':'Notes'}</button>${adm?` <button class="b s" onclick="delStu(${s.id})">Suppr.</button>`:''}</td>`:''}</tr>`).join('')}</table></div>`},
+cls:()=>crud('cls'),sub:()=>crud('sub'),tea:()=>crud('tea'),room:()=>crud('room'),
+tt(){const TT=T('tt'),adm=has('admin');
+ const modes={class:['Classe',TT.map(x=>[x.class_id,x.class])],teacher:['Enseignant',TT.map(x=>[x.teacher_id,x.teacher])],room:['Salle',TT.map(x=>[x.room_id,x.room])]};
+ const uniq=a=>[...new Map(a.map(x=>[x[0],x])).values()].sort((a,b)=>String(a[1]).localeCompare(b[1]));
+ if(!modes[ttSel.mode])ttSel.mode='class';const list=uniq(modes[ttSel.mode][1]);if(!list.some(x=>x[0]==ttSel.id))ttSel.id=list[0]&&list[0][0];
+ const S=own()?TT:TT.filter(x=>x[ttSel.mode+'_id']==ttSel.id);
+ const grid=`<div class="sc"><div class="tt">${[1,2,3,4,5,6].map(d=>`<div><h3>${DAYS[d]}</h3>${S.filter(x=>x.day===d).sort((a,b)=>a.start_h-b.start_h).map(x=>`<div class="sl"><b>${x.start_h}h – ${x.end_h}h · ${esc(x.subject)}</b><small>${ttSel.mode!=='class'||own()?esc(x.class)+' · ':''}${ttSel.mode!=='teacher'?esc(x.teacher)+' · ':''}${ttSel.mode!=='room'?esc(x.room):''}</small>${adm?`<button class="b s" style="margin-top:4px" onclick="delSlot(${x.id})">Suppr.</button>`:''}</div>`).join('')}</div>`).join('')}</div></div>`;
+ const H=(a,b)=>Array.from({length:b-a+1},(_,i)=>[a+i,(a+i)+' h']);
+ return `${own()?`<p class="lbl">Emploi du temps de la classe ${esc((me()||{}).cl)}</p>`:`<div class="f" style="max-width:520px"><label class="lbl">Afficher par<select onchange="ttSel.mode=this.value;ttSel.id=null;go('tt')">${opts(Object.entries(modes).map(([k,v])=>[k,v[0]]),ttSel.mode)}</select></label><label class="lbl">${modes[ttSel.mode][0]}<select onchange="ttSel.id=this.value;go('tt')">${opts(list,ttSel.id)}</select></label></div>`}
+ ${adm?`<div class="card"><h3>Ajouter un créneau</h3><div class="f">
+ <label class="lbl">Classe<select id="t_c">${opts(T('classes').map(c=>[c.id,c.name]),ttSel.mode==='class'?ttSel.id:'')}</select></label>
+ <label class="lbl">Matière<select id="t_s" onchange="const t=T('teachers').find(t=>t.subject_id==this.value);if(t)$('#t_t').value=t.id">${opts(T('subjects').map(s=>[s.id,s.name]))}</select></label>
+ <label class="lbl">Enseignant<select id="t_t">${opts(T('teachers').map(t=>[t.id,t.name+(t.subject?' ('+t.subject+')':'')]),(T('teachers').find(t=>T('subjects')[0]&&t.subject_id===T('subjects')[0].id)||{}).id)}</select></label>
+ <label class="lbl">Salle<select id="t_r">${opts(T('rooms').map(r=>[r.id,r.name]))}</select></label>
+ <label class="lbl">Jour<select id="t_d">${opts([1,2,3,4,5,6].map(d=>[d,DAYS[d]]))}</select></label>
+ <label class="lbl">Début<select id="t_a">${opts(H(8,17),8)}</select></label><label class="lbl">Fin<select id="t_b">${opts(H(9,18),10)}</select></label>
+ <button class="b" onclick="addSlot()">Ajouter</button></div><div id="tterr"></div><p class="lbl">Les conflits (même salle, même enseignant ou même classe au même moment) sont détectés et refusés par le serveur.</p></div>`:''}
+ ${S.length?grid:'<p class="lbl">Aucun créneau.</p>'}`},
+pay(){const S=T('students'),can=has('admin','comptable');
+ return `${can?`<div class="card"><h3>Nouveau paiement</h3><div class="f"><select id="ps">${opts(S.map(s=>[s.id,s.name]))}</select><input id="pa" type="number" min="1" value="300"><select id="pm">${opts(['Espèces','Virement','Chèque','Mobile money'])}</select><button class="b" onclick="addPay()">Enregistrer</button></div><div class="lbl">Un message automatique est envoyé au parent avec le nouveau solde.</div></div>`:''}
+ <div class="card sc"><table><tr><th>Date</th><th>Élève</th><th>Montant</th><th>Mode</th></tr>${T('payments').map(p=>`<tr><td>${p.date}</td><td>${esc((get('students',p.sid)||{name:'(élève supprimé)'}).name)}</td><td>${p.amt} DT</td><td>${esc(p.mode)}</td></tr>`).join('')}</table></div>
+ <h3 style="margin:16px 0 8px">Impayés</h3><div class="card sc"><table>${S.filter(s=>paid(s)<fee(s)).map(s=>`<tr><td>${esc(s.name)}</td><td>Reste ${fee(s)-paid(s)} DT</td><td><span class="tag ${paid(s)<=fee(s)/3?'r':'o'}">${paid(s)<=fee(s)/3?'critique':'à relancer'}</span></td></tr>`).join('')}</table></div>`},
+hw(){const can=has('admin','enseignant'),E=T('events').filter(e=>own()?e.cl===(me()||{}).cl:true);
+ return `${can?`<div class="card"><h3>Publier</h3><div class="f"><select id="et">${opts(['Devoir','Contrôle','Examen','Oral'])}</select><input id="ett" placeholder="Titre / consignes"><select id="ec">${opts(CLS())}</select><input id="ed" type="date" value="${TODAY}"><button class="b" onclick="addEv()">Publier</button></div></div>`:''}
+ <div class="card sc"><table><tr><th>Date</th><th>Type</th><th>Titre</th><th>Classe</th>${can?'<th></th>':''}</tr>${E.map(e=>`<tr><td>${e.date}${e.date<TODAY?' <span class="lbl">passé</span>':''}</td><td><span class="tag ${e.type==='Examen'?'r':'o'}">${e.type}</span></td><td>${esc(e.title)}</td><td>${esc(e.cl)}</td>${can?`<td><button class="b s" onclick="delEv(${e.id})">Suppr.</button></td>`:''}</tr>`).join('')}</table>${E.length?'':'<p class="lbl">Rien de prévu.</p>'}</div>`},
+cal(){const E=T('events').filter(e=>own()?e.cl===(me()||{}).cl:true),{y,m}=cal,first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+ let c=['L','M','M','J','V','S','D'].map(d=>`<div class="h">${d}</div>`).join('')+'<div></div>'.repeat(first);
+ for(let d=1;d<=n;d++){const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;c+=`<div class="${ds===TODAY?'td':''}"><b>${d}</b>${E.filter(e=>e.date===ds).map(e=>`<em class="${e.type==='Devoir'?'':'c'}" title="${esc(e.type+' – '+e.title)}">${e.type[0]}·${esc(e.cl)} ${esc(e.title)}</em>`).join('')}</div>`}
+ return `<div class="f" style="max-width:360px;grid-template-columns:auto 1fr auto"><button class="b s" onclick="calMove(-1)">◀</button><b style="text-align:center">${new Date(y,m,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'}).toUpperCase()}</b><button class="b s" onclick="calMove(1)">▶</button></div><div class="cal">${c}</div><p class="lbl">D = devoir · C = contrôle · E = examen · O = oral · cadre rouge = aujourd’hui</p>`},
+msg(){const can=has('admin','enseignant','directeur'),M=T('msgs');
+ return `${can?`<div class="card"><h3>Nouveau message</h3><div class="f"><select id="ms">${opts(T('students').map(s=>[s.id,'Parent de '+s.name]))}</select><input id="mo" placeholder="Objet"><input id="mb" placeholder="Message"><button class="b" onclick="sendMsg()">Envoyer</button></div><div class="lbl">Un message envoyé est immuable (ni modifiable, ni supprimable).</div></div>`:''}
+ ${M.map(m=>`<div class="msg"><b>${esc(m.subj)}</b> <span class="lbl">· ${m.date} · ${esc(m.from)}</span><br>${esc(m.body)}</div>`).join('')||'<p class="lbl">Aucun message.</p>'}`},
+child(){const s=me();if(!s)return '<p class="lbl">Aucun élève rattaché.</p>';const P=T('payments').filter(p=>p.sid===s.id),N=T('events').filter(e=>e.cl===s.cl&&e.date>=TODAY).slice(0,5);
+ return `<div class="grid"><div class="card"><div class="lbl">Élève</div><div class="kpi" style="font-size:24px">${esc(s.name)}</div>${esc(s.cl)}</div>${kpi('Moyenne générale',s.avg,1)}${kpi('Absences',s.abs)}${ses.role==='parent'?kpi('Solde restant',fee(s)-paid(s)+' DT',1):''}</div>
+ <div class="two"><div class="card sc"><h3>Prochaines échéances</h3><table>${N.map(e=>`<tr><td>${e.date}</td><td><span class="tag ${e.type==='Examen'?'r':'o'}">${e.type}</span></td><td>${esc(e.title)}</td></tr>`).join('')}</table>${N.length?'':'<p class="lbl">Rien de prévu.</p>'}</div>
+ ${ses.role==='parent'?`<div class="card sc"><h3>Paiements</h3><table>${P.map(p=>`<tr><td>${p.date}</td><td>${p.amt} DT</td><td>${esc(p.mode)}</td></tr>`).join('')}</table>${P.length?'':'<p class="lbl">Aucun paiement.</p>'}</div>`:''}</div>`},
+risk(){const S=T('students').filter(s=>risk(s).length).sort((a,b)=>risk(b).length-risk(a).length);
+ return `<div class="grid">${kpi('Risque élevé',S.filter(s=>risk(s).length>=2).length)}${kpi('À surveiller',S.filter(s=>risk(s).length===1).length,1)}</div><div class="card sc"><table><tr><th>Élève</th><th>Classe</th><th>Signaux</th><th>Niveau</th></tr>${S.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.cl)}</td><td>${risk(s).join(' · ')}</td><td><span class="tag ${risk(s).length>=2?'r':'o'}">${risk(s).length>=2?'élevé':'surveillance'}</span></td></tr>`).join('')}</table></div>`},
+fin(){const S=T('students'),att=due(),enc=S.reduce((a,s)=>a+paid(s),0);return `<div class="grid">${kpi('Attendu (DT)',att)}${kpi('Encaissé',enc,1)}${kpi('Reste',att-enc)}${kpi('Recouvrement',rate()+'%',1)}</div><div class="two"><div class="card"><h3>Recettes mensuelles</h3>${rev()}</div><div class="card sc"><h3>Retards de paiement</h3><table>${S.filter(s=>paid(s)<fee(s)).sort((a,b)=>paid(a)-paid(b)).map(s=>`<tr><td>${esc(s.name)}</td><td>${fee(s)-paid(s)} DT</td></tr>`).join('')}</table></div></div>`},
+ped(){const S=T('students'),n=S.length||1;return `<div class="grid">${kpi('Taux de réussite',Math.round(100*S.filter(s=>s.avg>=10).length/n)+'%')}${kpi('Taux d’échec',Math.round(100*S.filter(s=>s.avg<10).length/n)+'%',1)}${kpi('Moyenne générale',avg(S))}</div><div class="two"><div class="card"><h3>Moyenne par classe</h3>${bars(CLS().map(c=>[c,avg(S.filter(s=>s.cl===c))]),20)}</div><div class="card sc"><h3>Élèves en difficulté</h3><table>${S.filter(s=>s.avg<10).map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.cl)}</td><td>${s.avg}</td><td>${s.avg<s.prev?'▼':'▲'}</td></tr>`).join('')}</table></div></div>`},
+abs(){const S=T('students');return `<div class="two"><div class="card"><h3>Absences par classe</h3>${bars(CLS().map(c=>[c,S.filter(s=>s.cl===c).reduce((a,s)=>a+s.abs,0)]),Math.max(...CLS().map(c=>S.filter(s=>s.cl===c).reduce((a,s)=>a+s.abs,0)),1))}</div><div class="card sc"><h3>Absences répétées (≥ 6)</h3><table>${S.filter(s=>s.abs>=6).sort((a,b)=>b.abs-a.abs).map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.cl)}</td><td>${s.abs} j</td><td>moy. ${s.avg}</td></tr>`).join('')}</table></div></div>`},
+rh:()=>dashAsync('rh',d=>{const E=d.enseignants,over=E.filter(t=>t.heures>t.max_hours),under=E.filter(t=>t.heures<t.max_hours/2);
+ return `<div class="grid">${kpi('Enseignants',E.length)}${kpi('Heures / semaine',E.reduce((a,t)=>a+t.heures,0),1)}${kpi('En surcharge',over.length)}${kpi('En sous-charge',under.length,1)}</div>
+ <div class="two"><div class="card sc"><h3>Charge horaire</h3><table><tr><th>Enseignant</th><th>Matière</th><th>Heures</th><th></th></tr>${E.map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(t.matiere||'—')}</td><td>${t.heures} / ${t.max_hours} h</td><td>${t.heures>t.max_hours?'<span class="tag r">surcharge</span>':t.heures<t.max_hours/2?'<span class="tag o">sous-charge</span>':'<span class="tag">équilibré</span>'}</td></tr>`).join('')}</table></div>
+ <div class="card"><h3>Heures par matière</h3>${bars(d.par_matiere.map(m=>[`${m.matiere} (coef ${+m.coef}, ${m.enseignants} ens.)`,m.heures]),Math.max(...d.par_matiere.map(m=>m.heures),1))}</div></div>`}),
+insc(){const S=T('students'),O=[...new Set(S.map(s=>s.origin))],Y=[...new Set(S.map(s=>s.enrolled_year))].sort();return `<div class="grid">${kpi('Inscrits',S.length)}${kpi('Nouveaux ('+today.getFullYear()+')',S.filter(s=>s.enrolled_year===today.getFullYear()).length,1)}${kpi('Prévision année suivante',Math.round(S.length*.9+3))}</div><div class="two"><div class="card"><h3>Par année d’inscription</h3>${bars(Y.map(y=>[y,S.filter(s=>s.enrolled_year===y).length]),S.length)}</div><div class="card"><h3>Origine géographique</h3>${bars(O.map(o=>[o,S.filter(s=>s.origin===o).length]),S.length)}</div></div>`},
+comm(){const S=T('students'),M=T('msgs'),no=S.filter(s=>!M.some(m=>m.sid===s.id));return `<div class="grid">${kpi('Messages envoyés',M.length)}${kpi('Parents sans message',no.length,1)}</div><div class="card"><h3>Suivi renforcé conseillé</h3><p>${no.filter(s=>risk(s).length).map(s=>esc(s.name)).join(', ')||'Aucun'}</p></div>`},
+occ:()=>dashAsync('salles',d=>`<div class="grid">${kpi('Salles',d.occupation.length)}${kpi('Conflits d’horaires',d.conflits[0].n,1)}${kpi('Sous-utilisées (< 25 %)',d.occupation.filter(r=>r.taux<25).length)}</div>
+ <div class="two"><div class="card"><h3>Taux d’occupation des salles</h3>${bars(d.occupation.map(r=>[`${r.name} · ${r.heures} h`,r.taux,r.taux<25?'':'r']),100)}<p class="lbl">Base : 48 h disponibles par semaine (6 jours × 8 h)</p></div>
+ <div class="card"><h3>Équilibre de la semaine (heures)</h3>${bars(d.par_jour.map(j=>[DAYS[j.day],j.heures]),Math.max(...d.par_jour.map(j=>j.heures),1))}</div>
+ <div class="card"><h3>Heures de cours par classe</h3>${bars(d.par_classe.map(c=>[c.name,c.heures]),Math.max(...d.par_classe.map(c=>c.heures),1))}</div></div>`),
+strat(){const S=T('students'),n=S.length,prev=Math.round(n*.9+3),C=T('classes'),places=C.reduce((a,c)=>a+c.capacity,0),Te=T('teachers'),hd=Te.reduce((a,t)=>a+t.max_hours,0),hu=Te.reduce((a,t)=>a+t.hours,0),R=[];
+ R.push(rate()<70?`⚠ Recouvrement faible (${rate()} %) : lancer une campagne de relance des ${S.filter(s=>paid(s)<fee(s)).length} familles en retard.`:'✔ Recouvrement satisfaisant.');
+ R.push(prev>places?`⚠ Prévision ${prev} élèves pour ${places} places : prévoir ${prev-places} places supplémentaires (nouvelle section ou classe plus grande).`:`✔ Capacité suffisante (${places} places pour ${prev} élèves prévus).`);
+ const full=C.filter(c=>c.effectif>=c.capacity);if(full.length)R.push('⚠ Classe(s) pleine(s) : '+full.map(c=>esc(c.name)).join(', ')+' — refuser ou réorienter les nouvelles inscriptions.');
+ const ov=Te.filter(t=>t.hours>t.max_hours);if(ov.length)R.push('⚠ Enseignant(s) en surcharge : '+ov.map(t=>esc(t.name)).join(', ')+' — répartir les heures ou recruter.');
+ if(S.filter(s=>risk(s).length>=2).length)R.push(`⚠ ${S.filter(s=>risk(s).length>=2).length} élève(s) à risque élevé : organiser un soutien pédagogique.`);
+ return `<div class="grid">${kpi('Prévision inscriptions',prev)}${kpi('Recettes attendues',prev*900+' DT',1)}${kpi('Places disponibles',places)}${kpi('Heures enseignants',hu+' / '+hd,1)}</div><div class="card"><h3>Recommandations automatiques</h3>${R.map(r=>`<p>${r}</p>`).join('')}</div><p class="lbl">Prévision = 90 % de réinscriptions + 3 nouvelles inscriptions (hypothèse simple).</p>`},
+iso(){return `<div class="card"><h3>Tests d’isolation (votre école → autres écoles)</h3><p>Ces tests essaient d’accéder à des identifiants qui n’appartiennent pas à votre école. Chaque accès doit être refusé.</p><p><button class="b" onclick="runIso()">Lancer</button></p><div id="isr"></div></div>`}};
+
+// ---------- Actions ----------
+function addPay(){run(async()=>{await api('/payments',{method:'POST',body:{student_id:+val('ps'),amt:+val('pa'),mode:val('pm')}});await refresh('pay')})}
+function addEv(){if(!val('ett'))return alert('Titre requis');run(async()=>{await api('/events',{method:'POST',body:{type:val('et'),title:val('ett'),cl:val('ec'),date:val('ed')}});await refresh('hw')})}
+function delEv(id){if(confirm('Supprimer cet élément ?'))run(async()=>{await api('/events/'+id,{method:'DELETE'});await refresh('hw')})}
+function sendMsg(){if(!val('mo'))return alert('Objet requis');run(async()=>{await api('/messages',{method:'POST',body:{student_id:+val('ms'),subject:val('mo'),body:val('mb')}});await refresh('msg')})}
+function addStu(){if(!val('sn'))return alert('Nom requis');run(async()=>{await api('/students',{method:'POST',body:{name:val('sn'),cl:val('sc'),origin:val('so')}});await refresh('stu')})}
+function editStu(id){const s=get('students',id),b={};
+ if(has('admin')){const cl=prompt('Classe ('+CLS().join(', ')+')',s.cl);if(cl===null)return;if(cl!==s.cl)b.cl=cl.trim()}
+ const n=prompt('Moyenne (0-20)',s.avg);if(n===null)return;const a=prompt('Absences (jours)',s.abs);if(a===null)return;
+ b.avg_grade=+String(n).replace(',','.');b.abs_count=+a;run(async()=>{await api('/students/'+id,{method:'PUT',body:b});await refresh('stu')})}
+function delStu(id){if(confirm('Supprimer cet élève ? (suppression logique, journalisée)'))run(async()=>{await api('/students/'+id,{method:'DELETE'});await refresh('stu')})}
+function addSlot(){const b={class_id:+val('t_c'),subject_id:+val('t_s'),teacher_id:+val('t_t'),room_id:+val('t_r'),day:+val('t_d'),start_h:+val('t_a'),end_h:+val('t_b')};
+ api('/timetable',{method:'POST',body:b}).then(()=>{ttSel={mode:'class',id:b.class_id};return refresh('tt')}).catch(e=>{$('#tterr').innerHTML=`<div class="err">${esc(e.message)}</div>`})}
+function delSlot(id){if(confirm('Supprimer ce créneau ?'))run(async()=>{await api('/timetable/'+id,{method:'DELETE'});await refresh('tt')})}
+function calMove(d){let m=cal.m+d,y=cal.y;if(m<0){m=11;y--}if(m>11){m=0;y++}cal={y,m};go('cal')}
+async function runIso(){const out=[],ids=t=>T(t).map(x=>x.id);
+ const foreign=t=>{const mine=new Set(ids(t));for(let i=1;i<500;i++)if(!mine.has(i))return i};   // un identifiant qui n’est pas à nous
  const t=async(l,f)=>{let ok;try{ok=await f()}catch(e){ok=false}out.push(`<p class="${ok?'ok':'ko'}">${ok?'✔':'✘'} ${l}</p>`)};
- const fail=async(p,op)=>{try{await api(p,op);return false}catch(e){return /Introuvable|refus/i.test(e.message)}};
- await t('Liste des élèves : uniquement l’école '+sch().tag,async()=>(await api('/students')).every(s=>s.school_id===ses.school_id));
- await t('Ouvrir /api/students/'+o+' (autre école) → introuvable',()=>fail('/students/'+o));
- await t('Payer pour l’élève '+o+' (autre école) → refusé',()=>fail('/payments',{method:'POST',body:{student_id:o,amt:10}}));
- await t('Modifier l’élève '+o+' (autre école) → refusé',()=>fail('/students/'+o,{method:'PUT',body:{abs_count:0}}));
+ const refused=async(p,op)=>{try{await api(p,op);return false}catch(e){return /Introuvable|refus/i.test(e.message)}};
+ const o=foreign('students'),c=foreign('classes'),te=foreign('teachers'),r=foreign('rooms');
+ await t('Liste des élèves : uniquement votre école',async()=>(await api('/students')).every(s=>s.school_id===ses.school_id));
+ await t(`Lire l’élève n° ${o} (autre école) → introuvable`,()=>refused('/students/'+o));
+ await t(`Payer pour l’élève n° ${o} → refusé`,()=>refused('/payments',{method:'POST',body:{student_id:o,amt:10}}));
+ await t(`Modifier l’élève n° ${o} → refusé`,()=>refused('/students/'+o,{method:'PUT',body:{abs_count:0}}));
+ await t(`Modifier la classe n° ${c} → refusé`,()=>refused('/classes/'+c,{method:'PUT',body:{capacity:99}}));
+ await t(`Supprimer l’enseignant n° ${te} → refusé`,()=>refused('/teachers/'+te,{method:'DELETE'}));
+ const k=T('classes')[0],su=T('subjects')[0],me2=T('teachers')[0];
+ if(k&&su&&me2)await t(`Créneau dans la salle n° ${r} d’une autre école → refusé`,()=>refused('/timetable',{method:'POST',body:{class_id:k.id,subject_id:su.id,teacher_id:me2.id,room_id:r,day:6,start_h:16,end_h:17}}));
+ await t('Envoyer un message à l’élève n° '+o+' → refusé',()=>refused('/messages',{method:'POST',body:{student_id:o,subject:'test'}}));
  $('#isr').innerHTML=out.join('')}
 loginView();
 </script></body></html>
