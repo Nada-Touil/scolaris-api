@@ -79,7 +79,8 @@ app.post('/api/payments',auth,allow('admin','comptable'),h(async(q,s)=>{
   if(!r)return s.status(404).json({error:'Introuvable'});s.status(201).json(r)}));
 
 // ---------- Devoirs, contrôles, examens, oraux (calendrier) ----------
-const EV_TYPES=['Devoir','Contrôle','Examen','Oral'];
+// Évaluations à la tunisienne
+const EV_TYPES=['Devoir à la maison','Devoir de contrôle','Devoir de synthèse','Oral'];
 app.get('/api/events',auth,h(async(q,s)=>s.json(await db(q,async c=>(await c.query("select id,school_id,type,title,cl,to_char(date,'YYYY-MM-DD') date from events where deleted_at is null order by date")).rows))));
 app.post('/api/events',auth,allow('admin','enseignant'),h(async(q,s)=>{const{type,title,cl,date}=q.body;
   if(!EV_TYPES.includes(type)||!str(title,200)||!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return s.status(400).json({error:'Type, titre et date requis'});
@@ -110,11 +111,11 @@ const ENT={
  subjects:{list:`select id,name,coef from subjects where deleted_at is null order by name`,
    fields:{name:v=>str(v,80),coef:v=>+v>0&&+v<=10},req:['name','coef'],
    inUse:`select (select count(*) from teachers where subject_id=$1 and deleted_at is null)+(select count(*) from timetable where subject_id=$1 and deleted_at is null) n`},
- teachers:{list:`select t.id,t.name,t.subject_id,s.name subject,t.max_hours,coalesce((select sum(end_h-start_h) from timetable x where x.teacher_id=t.id and x.deleted_at is null),0)::int hours from teachers t left join subjects s on s.id=t.subject_id where t.deleted_at is null order by t.name`,
+ teachers:{list:`select t.id,t.name,t.subject_id,s.name subject,t.max_hours,(select count(*)*1.5 from timetable x where x.teacher_id=t.id and x.deleted_at is null)::float8 hours from teachers t left join subjects s on s.id=t.subject_id where t.deleted_at is null order by t.name`,
    fields:{name:v=>str(v,120),subject_id:v=>v==null||v===''||int(v,1,2e9),max_hours:v=>int(v,1,60)},req:['name','max_hours'],
    refs:{subject_id:'subjects'},
    inUse:`select count(*) n from timetable where teacher_id=$1 and deleted_at is null`},
- rooms:{list:`select r.id,r.name,r.capacity,coalesce((select sum(end_h-start_h) from timetable x where x.room_id=r.id and x.deleted_at is null),0)::int hours from rooms r where r.deleted_at is null order by r.name`,
+ rooms:{list:`select r.id,r.name,r.capacity,(select count(*)*1.5 from timetable x where x.room_id=r.id and x.deleted_at is null)::float8 hours from rooms r where r.deleted_at is null order by r.name`,
    fields:{name:v=>str(v,60),capacity:v=>int(v,1,1000)},req:['name','capacity'],
    inUse:`select count(*) n from timetable where room_id=$1 and deleted_at is null`}};
 const READ={classes:STAFF,subjects:STAFF,teachers:['admin','directeur','enseignant'],rooms:['admin','directeur','enseignant']};
@@ -146,22 +147,24 @@ for(const[t,E]of Object.entries(ENT)){
     if(!r)return s.status(404).json({error:'Introuvable'});r.e?s.status(409).json({error:r.e}):s.json(r)}));
 }
 
-// ---------- Emploi du temps avec détection des conflits ----------
+// ---------- Emploi du temps à la tunisienne (séances + Cours/TD/TP) avec détection des conflits ----------
 const DAYS=['','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
-const TT_SQL=`select t.id,t.class_id,c.name class,t.subject_id,su.name subject,t.teacher_id,te.name teacher,t.room_id,r.name room,t.day,t.start_h,t.end_h
- from timetable t join classes c on c.id=t.class_id join subjects su on su.id=t.subject_id join teachers te on te.id=t.teacher_id join rooms r on r.id=t.room_id where t.deleted_at is null`;
+const SEANCES=['','S1 (08:30-10:00)','S2 (10:10-11:40)','S3 (11:50-13:20)','S4 (13:30-15:00)','S5 (15:10-16:40)','S6 (16:50-18:20)'];
+const KINDS=['Cours','TD','TP'];
+const TT_SQL=`select t.id,t.class_id,c.name class,t.subject_id,su.name subject,t.teacher_id,te.name teacher,t.room_id,r.name room,t.day,t.seance,t.kind
+ from timetable t join classes c on c.id=t.class_id join subjects su on su.id=t.subject_id join teachers te on te.id=t.teacher_id join rooms r on r.id=t.room_id where t.deleted_at is null and t.seance is not null`;
 app.get('/api/timetable',auth,h(async(q,s)=>{
   if(q.u.role==='comptable')return s.status(403).json({error:'Accès refusé'});
   s.json(await db(q,async c=>{
     if(own(q.u)){const st=(await c.query('select cl from v_students where id=$1',[q.u.sid])).rows[0];if(!st)return[];
-      return(await c.query(TT_SQL+' and c.name=$1 order by t.day,t.start_h',[st.cl])).rows}
-    return(await c.query(TT_SQL+' order by c.name,t.day,t.start_h')).rows}))}));
-// Renvoie la liste des conflits (même salle, même enseignant ou même classe sur un créneau qui se chevauche).
+      return(await c.query(TT_SQL+' and c.name=$1 order by t.day,t.seance',[st.cl])).rows}
+    return(await c.query(TT_SQL+' order by c.name,t.day,t.seance')).rows}))}));
+// Renvoie la liste des conflits (même salle, même enseignant ou même classe sur la même séance du même jour).
 async function conflicts(c,x,exceptId){
-  const rows=(await c.query(TT_SQL+` and t.day=$1 and t.start_h<$3 and t.end_h>$2 and t.id<>$4 and (t.room_id=$5 or t.teacher_id=$6 or t.class_id=$7)`,
-    [x.day,x.start_h,x.end_h,exceptId||0,x.room_id,x.teacher_id,x.class_id])).rows;
+  const rows=(await c.query(TT_SQL+` and t.day=$1 and t.seance=$2 and t.id<>$3 and (t.room_id=$4 or t.teacher_id=$5 or t.class_id=$6)`,
+    [x.day,x.seance,exceptId||0,x.room_id,x.teacher_id,x.class_id])).rows;
   const out=[];
-  for(const r of rows){const when=`${DAYS[r.day]} ${r.start_h}h-${r.end_h}h`;
+  for(const r of rows){const when=`${DAYS[r.day]} ${SEANCES[r.seance]}`;
     if(r.room_id==x.room_id)out.push(`${r.room} déjà occupée (${r.class}, ${r.subject}, ${when})`);
     if(r.teacher_id==x.teacher_id)out.push(`${r.teacher} enseigne déjà (${r.class}, ${when})`);
     if(r.class_id==x.class_id)out.push(`La classe ${r.class} a déjà cours (${r.subject}, ${when})`)}
@@ -169,16 +172,16 @@ async function conflicts(c,x,exceptId){
   if(cap&&cap.n>cap.capacity)out.push(`Salle trop petite (${cap.capacity} places pour ${cap.n} élèves)`);
   return out}
 async function saveSlot(q,s,id){
-  const b=q.body,x={class_id:b.class_id,subject_id:b.subject_id,teacher_id:b.teacher_id,room_id:b.room_id,day:+b.day,start_h:+b.start_h,end_h:+b.end_h};
-  if(!int(x.day,1,6)||!int(x.start_h,8,17)||!int(x.end_h,9,18)||x.end_h<=x.start_h)return s.status(400).json({error:'Jour ou horaire invalide (8 h – 18 h)'});
+  const b=q.body,x={class_id:b.class_id,subject_id:b.subject_id,teacher_id:b.teacher_id,room_id:b.room_id,day:+b.day,seance:+b.seance,kind:b.kind||'Cours'};
+  if(!int(x.day,1,6)||!int(x.seance,1,6)||!KINDS.includes(x.kind))return s.status(400).json({error:'Jour, séance (S1 à S6) ou type (Cours, TD, TP) invalide'});
   const r=await db(q,async c=>{
     await c.query('select pg_advisory_xact_lock(42,$1)',[q.u.school_id]);   // une seule écriture d'emploi du temps à la fois par école
     for(const[k,t]of[['class_id','classes'],['subject_id','subjects'],['teacher_id','teachers'],['room_id','rooms']])if(!x[k]||!(await exists(c,t,x[k])))return null;
     if(id&&!(await c.query('select 1 from timetable where id=$1 and deleted_at is null',[id])).rowCount)return null;
     const cf=await conflicts(c,x,id);if(cf.length)return{conflicts:cf};
-    const v=[x.class_id,x.subject_id,x.teacher_id,x.room_id,x.day,x.start_h,x.end_h];
-    const row=id?(await c.query('update timetable set class_id=$2,subject_id=$3,teacher_id=$4,room_id=$5,day=$6,start_h=$7,end_h=$8 where id=$1 returning id',[id,...v])).rows[0]
-                :(await c.query('insert into timetable(school_id,class_id,subject_id,teacher_id,room_id,day,start_h,end_h) values($1,$2,$3,$4,$5,$6,$7,$8) returning id',[q.u.school_id,...v])).rows[0];
+    const v=[x.class_id,x.subject_id,x.teacher_id,x.room_id,x.day,x.seance,x.kind];
+    const row=id?(await c.query('update timetable set class_id=$2,subject_id=$3,teacher_id=$4,room_id=$5,day=$6,seance=$7,kind=$8 where id=$1 returning id',[id,...v])).rows[0]
+                :(await c.query('insert into timetable(school_id,class_id,subject_id,teacher_id,room_id,day,seance,kind) values($1,$2,$3,$4,$5,$6,$7,$8) returning id',[q.u.school_id,...v])).rows[0];
     await aud(c,q,id?'timetable.update':'timetable.create',{id:row.id,...x});return row});
   if(!r)return s.status(404).json({error:'Introuvable'});
   if(r.conflicts)return s.status(409).json({error:'Conflit : '+r.conflicts.join(' ; '),conflicts:r.conflicts});
@@ -195,17 +198,20 @@ const D={
  finance:{totaux:`select coalesce(sum(fee),0)::int attendu,(select coalesce(sum(p.amt),0)::int from payments p join v_students x on x.id=p.student_id) encaisse from students`,mensuel:`select to_char(date,'YYYY-MM') mois,sum(amt)::int total from payments group by 1 order by 1`,retards:`select s.name,(s.fee-coalesce(sum(p.amt),0))::int reste from students s left join payments p on p.student_id=s.id group by s.id,s.name,s.fee having s.fee-coalesce(sum(p.amt),0)>0 order by reste desc limit 20`},
  pedagogie:{classes:`select cl,round(avg(avg_grade),1) moyenne,round(100.0*count(*) filter(where avg_grade>=10)/count(*)) reussite from students group by cl order by cl`,difficulte:`select name,cl,avg_grade,prev_avg from students where avg_grade<10 order by avg_grade`},
  absences:{par_classe:`select cl,sum(abs_count)::int absences from students group by cl order by cl`,repetitives:`select name,cl,abs_count,avg_grade from students where abs_count>=6 order by abs_count desc`},
- rh:{enseignants:`select t.name,s.name matiere,t.max_hours,coalesce((select sum(end_h-start_h) from timetable x where x.teacher_id=t.id and x.deleted_at is null),0)::int heures from teachers t left join subjects s on s.id=t.subject_id where t.deleted_at is null order by heures desc,t.name`,
-   par_matiere:`select s.name matiere,s.coef,(select count(*) from teachers t where t.subject_id=s.id and t.deleted_at is null)::int enseignants,coalesce((select sum(end_h-start_h) from timetable x where x.subject_id=s.id and x.deleted_at is null),0)::int heures from subjects s where s.deleted_at is null order by heures desc`},
+ // Une séance = 1 h 30
+ rh:{enseignants:`select t.name,s.name matiere,t.max_hours,(select count(*)*1.5 from timetable x where x.teacher_id=t.id and x.deleted_at is null)::float8 heures from teachers t left join subjects s on s.id=t.subject_id where t.deleted_at is null order by heures desc,t.name`,
+   par_matiere:`select s.name matiere,s.coef,(select count(*) from teachers t where t.subject_id=s.id and t.deleted_at is null)::int enseignants,(select count(*)*1.5 from timetable x where x.subject_id=s.id and x.deleted_at is null)::float8 heures from subjects s where s.deleted_at is null order by heures desc`,
+   par_type:`select kind,count(*)::int seances from timetable where deleted_at is null group by kind order by kind`},
  inscriptions:{par_annee:`select enrolled_year annee,count(*)::int n from students group by 1 order by 1`,origine:`select origin,count(*)::int n from students group by 1`,departs:`select count(*) filter(where status='left')::int departs,count(*)::int total from students`},
  communications:{envoyes:`select count(*)::int n from messages`,sans_message:`select count(*)::int n from students s where not exists(select 1 from messages m where m.student_id=s.id)`},
- salles:{occupation:`select r.name,r.capacity,coalesce(sum(t.end_h-t.start_h),0)::int heures,round(100.0*coalesce(sum(t.end_h-t.start_h),0)/48)::int taux from rooms r left join timetable t on t.room_id=r.id and t.deleted_at is null where r.deleted_at is null group by r.id,r.name,r.capacity order by taux desc`,
-   par_jour:`select day,sum(end_h-start_h)::int heures from timetable where deleted_at is null group by day order by day`,
-   par_classe:`select c.name,coalesce(sum(t.end_h-t.start_h),0)::int heures from classes c left join timetable t on t.class_id=c.id and t.deleted_at is null where c.deleted_at is null group by c.id,c.name order by c.name`,
-   conflits:`select count(*)::int n from timetable a join timetable b on a.id<b.id and a.day=b.day and a.start_h<b.end_h and b.start_h<a.end_h and (a.room_id=b.room_id or a.teacher_id=b.teacher_id or a.class_id=b.class_id) where a.deleted_at is null and b.deleted_at is null`},
+ // Disponibilité d'une salle : 6 jours × 6 séances = 36 séances par semaine
+ salles:{occupation:`select r.name,r.capacity,(count(t.id)*1.5)::float8 heures,count(t.id)::int seances,round(100.0*count(t.id)/36)::int taux from rooms r left join timetable t on t.room_id=r.id and t.deleted_at is null where r.deleted_at is null group by r.id,r.name,r.capacity order by taux desc`,
+   par_jour:`select day,(count(*)*1.5)::float8 heures from timetable where deleted_at is null group by day order by day`,
+   par_classe:`select c.name,(count(t.id)*1.5)::float8 heures from classes c left join timetable t on t.class_id=c.id and t.deleted_at is null where c.deleted_at is null group by c.id,c.name order by c.name`,
+   conflits:`select count(*)::int n from timetable a join timetable b on a.id<b.id and a.day=b.day and a.seance=b.seance and (a.room_id=b.room_id or a.teacher_id=b.teacher_id or a.class_id=b.class_id) where a.deleted_at is null and b.deleted_at is null`},
  risques:{eleves:`select name,cl,avg_grade,abs_count,((abs_count>=6)::int+(avg_grade<10)::int+(avg_grade<prev_avg-2)::int) score from students where ((abs_count>=6)::int+(avg_grade<10)::int+(avg_grade<prev_avg-2)::int)>=1 order by score desc`},
  strategie:{prevision:`select count(*) filter(where status='active')::int actifs,round(count(*) filter(where status='active')*0.9+3)::int prevision_2027 from students`,
-   besoins:`select (select coalesce(sum(capacity),0) from classes where deleted_at is null)::int places,(select count(*) from v_students)::int eleves,(select coalesce(sum(max_hours),0) from teachers where deleted_at is null)::int heures_dispo,(select coalesce(sum(end_h-start_h),0) from timetable where deleted_at is null)::int heures_utilisees`}};
+   besoins:`select (select coalesce(sum(capacity),0) from classes where deleted_at is null)::int places,(select count(*) from v_students)::int eleves,(select coalesce(sum(max_hours),0) from teachers where deleted_at is null)::int heures_dispo,(select count(*)*1.5 from timetable where deleted_at is null)::float8 heures_utilisees`}};
 app.get('/api/dashboards/:n',auth,allow('admin','directeur'),h(async(q,s)=>{const d=Object.hasOwn(D,q.params.n)&&D[q.params.n];if(!d)return s.status(404).json({error:'Introuvable'});
   s.json(await db(q,async c=>{const o={};for(const[k,sql]of Object.entries(d))o[k]=(await c.query(sql.replace(/\bfrom students\b/g,'from v_students'))).rows;return o}))}));
 

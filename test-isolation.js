@@ -20,7 +20,7 @@ const login=async e=>(await j('/api/login',{method:'POST',body:{email:e,password
   ck(`${x}→${y}: message refusé`,(await j('/api/messages',{method:'POST',body:{student_id:other,subject:'x'}},tx)).s===404);
   ck(`${x}→${y}: modification de la classe ${oc} refusée`,(await j('/api/classes/'+oc,{method:'PUT',body:{capacity:99}},tx)).s===404);
   ck(`${x}→${y}: suppression de l'enseignant ${ot} refusée`,(await j('/api/teachers/'+ot,{method:'DELETE'},tx)).s===404);
-  ck(`${x}→${y}: créneau avec la salle ${or} refusé`,(await j('/api/timetable',{method:'POST',body:{class_id:myc.id,subject_id:mys.id,teacher_id:myt.id,room_id:or,day:6,start_h:16,end_h:17}},tx)).s===404);
+  ck(`${x}→${y}: créneau avec la salle ${or} refusé`,(await j('/api/timetable',{method:'POST',body:{class_id:myc.id,subject_id:mys.id,teacher_id:myt.id,room_id:or,day:6,seance:6,kind:'Cours'}},tx)).s===404);
   ck(`${x}: enseignants et emploi du temps limités à son école`,(await j('/api/teachers',{},tx)).d.every(t=>t.name.startsWith(X))&&(await j('/api/timetable',{},tx)).d.every(t=>t.teacher.startsWith(X)));
   ck(`${x}: événements et messages limités à son école`,(await j('/api/events',{},tx)).d.every(e=>e.school_id===mine[0].school_id)&&(await j('/api/messages',{},tx)).d.every(m=>m.school_id===mine[0].school_id));
   ck(`${x}: tableau de bord limité à son école`,(await j('/api/dashboards/general',{},tx)).d.effectifs.reduce((a,e)=>a+e.n,0)===mine.length);
@@ -43,11 +43,19 @@ const login=async e=>(await j('/api/login',{method:'POST',body:{email:e,password
  ck('classe complète : 2e inscription refusée',(await j('/api/students',{method:'POST',body:{name:'E-Test2',cl:cls.d.name}},t)).s===409);
  ck('suppression d\'une classe non vide refusée',(await j('/api/classes/'+cls.d.id,{method:'DELETE'},t)).s===409);
  ck('moyenne > 20 refusée',(await j('/api/students/'+s1.d.id,{method:'PUT',body:{avg_grade:25}},t)).s===400);
- const tt=(await j('/api/timetable',{},t)).d[0];
- const dup=await j('/api/timetable',{method:'POST',body:{class_id:tt.class_id,subject_id:tt.subject_id,teacher_id:tt.teacher_id,room_id:tt.room_id,day:tt.day,start_h:tt.start_h,end_h:tt.end_h}},t);
+ const all=(await j('/api/timetable',{},t)).d,tt=all[0];
+ ck('emploi du temps : séances S1 à S6 et types Cours/TD/TP',all.every(x=>x.seance>=1&&x.seance<=6&&['Cours','TD','TP'].includes(x.kind))&&new Set(all.map(x=>x.kind)).size===3);
+ const dup=await j('/api/timetable',{method:'POST',body:{class_id:tt.class_id,subject_id:tt.subject_id,teacher_id:tt.teacher_id,room_id:tt.room_id,day:tt.day,seance:tt.seance,kind:'TD'}},t);
  ck('conflit d\'emploi du temps détecté (409)',dup.s===409&&dup.d.conflicts.length>=1);
- const ok=await j('/api/timetable',{method:'POST',body:{class_id:cls.d.id,subject_id:tt.subject_id,teacher_id:tt.teacher_id,room_id:tt.room_id,day:6,start_h:16,end_h:17}},t);
- ck('créneau libre accepté (201)',ok.s===201);
+ ck('séance S7 refusée (400)',(await j('/api/timetable',{method:'POST',body:{class_id:tt.class_id,subject_id:tt.subject_id,teacher_id:tt.teacher_id,room_id:tt.room_id,day:1,seance:7,kind:'Cours'}},t)).s===400);
+ ck('type de séance inconnu refusé (400)',(await j('/api/timetable',{method:'POST',body:{class_id:tt.class_id,subject_id:tt.subject_id,teacher_id:tt.teacher_id,room_id:tt.room_id,day:6,seance:6,kind:'Atelier'}},t)).s===400);
+ const ok=await j('/api/timetable',{method:'POST',body:{class_id:cls.d.id,subject_id:tt.subject_id,teacher_id:tt.teacher_id,room_id:tt.room_id,day:6,seance:6,kind:'TP'}},t);
+ ck('séance libre acceptée (201)',ok.s===201);
+ const parCl={};all.forEach(x=>parCl[x.class]=(parCl[x.class]||0)+1);
+ ck('emploi du temps rempli : 17 séances par classe de démo',['CP','CE1','CE2'].every(c=>parCl[c]===17));
+ const ev=(await j('/api/events',{},t)).d;
+ ck('évaluations à la tunisienne (DM / DC / DS)',ev.length>=3&&ev.every(e=>['Devoir à la maison','Devoir de contrôle','Devoir de synthèse','Oral'].includes(e.type)));
+ ck('ancien type « Examen » refusé (400)',(await j('/api/events',{method:'POST',body:{type:'Examen',title:'x',cl:'CP',date:'2026-12-20'}},t)).s===400);
  ck('suppression du créneau',(await j('/api/timetable/'+ok.d.id,{method:'DELETE'},t)).s===200);
  ck('suppression logique de l\'élève',(await j('/api/students/'+s1.d.id,{method:'DELETE'},t)).s===200);
  ck('suppression de la classe vide',(await j('/api/classes/'+cls.d.id,{method:'DELETE'},t)).s===200);
@@ -57,7 +65,7 @@ const login=async e=>(await j('/api/login',{method:'POST',body:{email:e,password
  if(process.env.DATABASE_URL){
   console.log('--- Deuxième barrière : Row Level Security (directement dans PostgreSQL) ---');
   const{Client}=require('pg'),c=new Client({connectionString:process.env.DATABASE_URL,ssl:process.env.PGSSL==='true'?{rejectUnauthorized:false}:false});await c.connect();
-  for(const tb of['students','payments','events','messages','classes','subjects','teachers','rooms','timetable']){
+  for(const tb of['students','payments','events','messages','classes','subjects','teachers','rooms','timetable','seed_meta']){
    await c.query('BEGIN');await c.query("select set_config('app.school_id','1',true)");
    const r=(await c.query(`select count(*) filter(where school_id<>1)::int autres,count(*)::int tout from ${tb}`)).rows[0];await c.query('ROLLBACK');
    const none=(await c.query(`select count(*)::int n from ${tb}`)).rows[0].n;

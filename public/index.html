@@ -1,56 +1,118 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SCOLARIS – Gestion scolaire SaaS</title>
+<title>Classéo – Gestion scolaire SaaS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0b0c;--p:#161617;--p2:#202022;--ln:#2c2c2f;--tx:#ececec;--mu:#8d8d92;--r:#e11d2e;--r2:#7a0f18;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 "Segoe UI",Arial,sans-serif}
-h1,h2,h3{font-family:"Arial Narrow",Impact,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:0}
-.brand{font:900 22px "Arial Narrow",Impact,sans-serif;letter-spacing:.14em}.brand b{color:var(--r)}
+/* =====================================================================
+   Thème « Cahier & tableau noir » – charte noir / gris / rouge
+   Menu = tableau noir (craie) · contenu = page de cahier (lignes + marge rouge)
+   ===================================================================== */
+:root{--bg:#f3f1ea;--p:#fffefa;--p2:#f6f4ee;--ln:#e0dcd1;--tx:#1f1f22;--mu:#6d6d72;--r:#d21f2f;--r2:#fde6e8;
+ --board:#252928;--chalk:#f1f1ec;--chalk2:#b9bdb8;--rc:#ff5d68;--rail:#8d8d90;
+ color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "Nunito","Segoe UI",Arial,sans-serif}
+h1,h2,h3{font-family:"Caveat","Segoe Print","Comic Sans MS",cursive;font-weight:700;margin:0;line-height:1.1}
+h3{font-size:25px}
+.chalkboard{background:radial-gradient(ellipse at 15% 10%,rgba(255,255,255,.07),transparent 45%),radial-gradient(ellipse at 85% 80%,rgba(255,255,255,.05),transparent 50%),radial-gradient(ellipse at 60% 40%,rgba(255,255,255,.03),transparent 35%),var(--board)}
+.brand{font:700 38px "Caveat","Segoe Print",cursive;letter-spacing:.06em;color:var(--chalk);text-shadow:0 0 1px rgba(255,255,255,.6)}.brand b{color:var(--rc)}
 #app{display:flex;min-height:100vh}
-aside{width:230px;background:var(--p);border-right:3px solid var(--r);padding:18px 0;flex-shrink:0}
-aside .brand{padding:0 20px 14px}.who{padding:0 20px 14px;color:var(--mu);font-size:12px;border-bottom:1px solid var(--ln)}
-.who b{color:var(--tx);display:block;font-size:13px}
-nav .sec{padding:14px 20px 4px;color:#5c5c60;font:700 10px Arial;letter-spacing:.22em;text-transform:uppercase}
-nav button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--mu);padding:9px 20px;font:600 13px "Arial Narrow",Arial;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-left:4px solid transparent}
-nav button:hover{background:var(--p2);color:var(--tx)}nav button.on{color:#fff;background:var(--p2);border-left-color:var(--r)}
-main{flex:1;padding:24px;min-width:0}
-.top{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px;border-bottom:1px solid var(--ln);padding-bottom:10px;flex-wrap:wrap;gap:8px}
-.top h2{font-size:28px}.top h2 i{color:var(--r);font-style:normal}
+/* ---------- Menu : tableau noir ---------- */
+aside{width:240px;padding:18px 0;flex-shrink:0;border-right:9px solid var(--rail);box-shadow:inset -6px 0 12px rgba(0,0,0,.35);color:var(--chalk)}
+aside .brand{padding:0 20px 8px}.who{padding:0 20px 14px;color:var(--chalk2);font-size:12px;border-bottom:2px dashed rgba(255,255,255,.18)}
+.who b{color:var(--chalk);display:block;font:700 22px "Caveat",cursive}
+nav .sec{padding:14px 20px 2px;color:#9da29c;font:700 20px "Caveat",cursive}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#d4d7d2;padding:7px 20px 7px 22px;font:700 14px "Nunito",Arial,sans-serif;cursor:pointer;border-left:4px solid transparent}
+nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+nav button.on{color:#fff;background:rgba(255,255,255,.1);border-left-color:var(--rc)}
+/* ---------- Contenu : page de cahier (lignes grises + marge rouge) ---------- */
+main{flex:1;padding:22px 26px 26px 74px;min-width:0;background-color:var(--bg);
+ background-image:linear-gradient(90deg,transparent 50px,rgba(210,31,47,.45) 50px,rgba(210,31,47,.45) 52px,transparent 52px),repeating-linear-gradient(180deg,transparent 0 27px,#dedad0 27px 28px)}
+.top{display:flex;justify-content:space-between;align-items:end;margin-bottom:18px;border-bottom:2px solid var(--tx);padding-bottom:6px;flex-wrap:wrap;gap:8px}
+.top h2{font-size:42px}.top h2 i{color:var(--r);font-style:normal;text-decoration:underline wavy rgba(210,31,47,.5);text-underline-offset:6px;text-decoration-thickness:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:16px}
-.card{background:var(--p);border:1px solid var(--ln);border-top:3px solid var(--r);padding:14px 16px;min-width:0;margin-bottom:14px}
+.card{background:var(--p);border:1px solid var(--ln);border-top:4px solid var(--r);border-radius:3px;padding:14px 16px;min-width:0;margin-bottom:14px;box-shadow:0 8px 16px -12px rgba(0,0,0,.35)}
 .grid .card,.two .card{margin-bottom:0}
-.card.g{border-top-color:#555}.kpi{font:900 34px "Arial Narrow",Arial;line-height:1.1}.lbl{color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+.card.g{border-top-color:var(--rail)}.kpi{font:700 46px "Caveat",cursive;line-height:1}.lbl{color:var(--mu);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:14px}
-table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--mu);font-size:11px;text-transform:uppercase;letter-spacing:.1em;padding:8px;border-bottom:2px solid var(--r)}
-td{padding:8px;border-bottom:1px solid var(--ln)}.sc{overflow-x:auto}
-input,select,textarea,button.b{background:var(--p2);color:var(--tx);border:1px solid #3a3a3e;padding:9px 10px;font:inherit;border-radius:0;width:100%}
-button.b{background:var(--r);border-color:var(--r);font-weight:700;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;width:auto}
-button.b.s{background:none;border-color:#555;padding:5px 9px;font-size:12px}button.b:hover{filter:brightness(1.15)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;color:var(--mu);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:8px;border-bottom:2px solid var(--r)}
+td{padding:8px;border-bottom:1px dashed #d8d3c6}tr:hover td{background:#fbf9f3}.sc{overflow-x:auto}
+input,select,textarea,button.b{background:#fff;color:var(--tx);border:1px solid #cbc6b8;padding:9px 10px;font:inherit;border-radius:4px;width:100%}
+input:focus,select:focus{outline:2px solid rgba(210,31,47,.35);border-color:var(--r)}
+button.b{background:var(--r);border-color:var(--r);color:#fff;font-weight:800;cursor:pointer;width:auto;box-shadow:0 2px 0 #9e1622}
+button.b.s{background:#fff;color:var(--tx);border-color:#bdb8aa;padding:5px 10px;font-size:12px;box-shadow:none}button.b:hover{filter:brightness(1.08)}button.b.s:hover{border-color:var(--r);color:var(--r)}
 .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;align-items:end;margin:10px 0 6px}
 .f label{display:flex;flex-direction:column;gap:3px}
-.tag{display:inline-block;padding:1px 8px;font-size:11px;font-weight:700;text-transform:uppercase;background:#333}.tag.r{background:var(--r)}.tag.o{background:#555}
-.bar{height:14px;background:#2a2a2d;margin:4px 0 10px}.bar i{display:block;height:100%;background:#8d8d92}.bar i.r{background:var(--r)}
-#login{margin:auto;max-width:520px;padding:24px;width:100%}
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.cal div{background:var(--p);min-height:78px;padding:4px;font-size:11px;border:1px solid var(--ln);overflow:hidden}
-.cal .h{min-height:0;color:var(--mu);text-transform:uppercase;text-align:center}.cal div.td{border-color:var(--r)}
-.cal em{display:block;font-style:normal;background:var(--r2);margin-top:2px;padding:0 3px;border-left:3px solid var(--r)}.cal em.c{background:#3a3a3e;border-color:#aaa}
-.tt{display:grid;grid-template-columns:repeat(6,minmax(140px,1fr));gap:6px;min-width:860px}
-.tt>div{background:var(--p);border:1px solid var(--ln);padding:6px;min-height:140px}.tt h3{font-size:13px;color:var(--mu);border-bottom:2px solid var(--r);padding-bottom:4px}
-.sl{background:var(--p2);border-left:3px solid var(--r);padding:5px 7px;margin-top:6px;font-size:12px}.sl b{display:block;font-size:13px}.sl small{color:var(--mu);display:block}
-.msg{border-left:4px solid var(--r);background:var(--p2);padding:8px 12px;margin-bottom:8px}
-.err{border-left:4px solid var(--r);background:#2a0d10;padding:8px 12px;margin:8px 0;font-size:13px}
-.ok{color:#9ad39a}.ko{color:var(--r)}
-@media(max-width:760px){#app{flex-direction:column}aside{width:100%;border-right:0;border-bottom:3px solid var(--r)}nav{display:flex;overflow-x:auto}nav .sec{display:none}nav button{white-space:nowrap;width:auto;border-left:0;border-bottom:4px solid transparent}nav button.on{border-bottom-color:var(--r)}main{padding:16px}}
+.tag{display:inline-block;padding:1px 8px;font-size:11px;font-weight:800;text-transform:uppercase;background:#77777c;color:#fff;border-radius:3px}.tag.r{background:var(--r)}.tag.o{background:#a3a3a8}
+.bar{height:14px;background:#ebe7dd;margin:4px 0 10px;border-radius:7px;overflow:hidden}.bar i{display:block;height:100%;background:#86868b;border-radius:7px}.bar i.r{background:var(--r)}
+/* ---------- Page d'accueil (connexion) : simple et claire ---------- */
+#app.login{background:#f4f4f2;align-items:stretch}
+/* Panneau gauche : présentation */
+.hero{flex:1.1;background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.5px) 0 0/22px 22px,radial-gradient(circle at 85% 15%,rgba(210,31,47,.30),transparent 45%),linear-gradient(160deg,#232326,#141416);color:#f2f2f0;padding:56px 64px;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;overflow:hidden}
+.hero-in{width:100%;max-width:540px;position:relative;z-index:1}
+.illu{display:block;width:100%;max-width:500px;margin:30px auto 6px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.fld{position:relative;display:block}
+.fld>svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#9a9aa0;pointer-events:none}
+#login .fld input{padding-left:42px}
+.eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;cursor:pointer;font-size:17px;padding:6px;opacity:.6}.eye:hover{opacity:1}
+#login input::placeholder{color:#a8a8ad;font-weight:400}
+.side{position:relative}
+.copy{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#a1a1a6;font-size:12px}
+.hero::after{content:'';position:absolute;right:-120px;bottom:-120px;width:360px;height:360px;border-radius:50%;border:40px solid rgba(255,255,255,.04)}
+.logo{display:flex;align-items:center;gap:16px;justify-content:center}
+.logo svg{width:64px;height:64px;flex-shrink:0}
+.logo span{font:800 54px "Nunito",Arial,sans-serif;letter-spacing:-.02em}.logo span b{color:#ff4b57}
+.hero h1{font:800 38px/1.2 "Nunito",Arial,sans-serif;margin:18px 0 0;text-align:center}
+.hero h1 em{font-style:normal;color:#ff4b57}
+/* Panneau droit : formulaire */
+.side{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 24px}
+#login{width:100%;max-width:440px}
+#login h2{font:800 32px "Nunito",Arial,sans-serif;margin-bottom:6px}
+#login .hint{color:var(--mu);font-size:16px;margin:0 0 26px}
+#login .card{border:1px solid #e3e3e0;border-top:5px solid var(--r);border-radius:12px;padding:30px 30px 26px;box-shadow:0 18px 40px -22px rgba(0,0,0,.4)}
+#login .f{gap:18px;margin:0}
+#login label.lbl{font-size:12px;gap:6px}
+#login input{padding:14px;font-size:16px;border-radius:8px}
+#login button.b{width:100%;padding:15px;font-size:16px;border-radius:8px;margin-top:4px}
+#login .foot{color:#8b8b90;margin-top:18px;font-size:13px;text-align:center}
+@media(max-width:900px){#app.login{flex-direction:column}.hero{padding:32px 24px;flex:none}.hero h1{font-size:24px;margin-top:10px}.illu{max-width:260px;margin-top:16px}.copy{position:static;margin-top:24px}.side{flex-direction:column}.logo svg{width:48px;height:48px}.logo span{font-size:40px}.side{padding:28px 16px}}
+/* ---------- Calendrier, emploi du temps, messages ---------- */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.cal div{background:var(--p);min-height:82px;padding:4px 5px;font-size:11px;border:1px solid var(--ln);border-radius:3px;overflow:hidden}
+.cal div b{font:700 18px "Caveat",cursive}
+.cal .h{min-height:0;background:none;border:0;color:var(--mu);text-transform:uppercase;text-align:center;font-weight:800}.cal div.td{border:2px solid var(--r);background:#fff7f7}
+.cal em{display:block;font-style:normal;background:var(--r2);margin-top:2px;padding:0 4px;border-left:3px solid var(--r);border-radius:2px}.cal em.c{background:#ecebe6;border-color:#86868b}
+.tt{display:grid;grid-template-columns:repeat(6,minmax(140px,1fr));gap:8px;min-width:880px}
+.tt>div{background:var(--p);border:1px solid var(--ln);border-radius:3px;padding:8px;min-height:140px}.tt h3{font-size:24px;border-bottom:2px solid var(--r);padding-bottom:2px}
+.sl{background:#faf8f2;border:1px solid var(--ln);border-left:4px solid #3a3a3e;border-radius:4px;padding:6px 8px;font-size:12px;position:relative}.sl b{display:block;font-size:13px;padding-right:44px}.sl small{color:var(--mu);display:block}
+.sl.k-TD{border-left-color:var(--r);background:#fff6f6}.sl.k-TP{border-left-color:#9a9aa0;background:#f6f6f4}
+.sl .kd{position:absolute;top:6px;right:6px;font-size:10px;font-weight:800;padding:0 6px;border-radius:3px;background:#3a3a3e;color:#fff}.sl.k-TD .kd{background:var(--r)}.sl.k-TP .kd{background:#9a9aa0}
+.sl button.b.s{margin-top:4px;padding:2px 8px;font-size:11px}
+/* Emploi du temps à la tunisienne : séances en lignes, jours en colonnes */
+.ttb{min-width:960px;background:var(--p);border:1px solid var(--ln);table-layout:fixed}
+.ttb th{text-align:center;background:#2a2a2d;color:#fff;border-bottom:3px solid var(--r);font-size:12px}.ttb th:first-child{width:120px}
+.ttb td{border:1px solid var(--ln);vertical-align:top;padding:5px;height:74px}
+.ttb td.sn{background:#f1efe8;text-align:center;vertical-align:middle}.ttb td.sn b{font:800 18px "Nunito",Arial;display:block;color:var(--r)}.ttb td.sn small{color:var(--mu);font-size:11px;white-space:nowrap}
+.ttb tr.pause td{height:auto;padding:3px;text-align:center;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);background:repeating-linear-gradient(45deg,#f3f1ea 0 8px,#ebe8df 8px 16px)}
+.msg{border-left:4px solid var(--r);background:var(--p);border-radius:3px;padding:10px 14px;margin-bottom:8px;box-shadow:0 6px 12px -10px rgba(0,0,0,.4)}
+.err{border-left:4px solid var(--r);background:#fdecee;color:#8a1520;padding:8px 12px;margin:8px 0;font-size:13px;border-radius:3px}
+.ok{color:#1f7a3a;font-weight:700}.ko{color:var(--r);font-weight:700}
+@media(max-width:760px){#app{flex-direction:column}aside{width:100%;border-right:0;border-bottom:7px solid var(--rail)}nav{display:flex;overflow-x:auto}nav .sec{display:none}nav button{white-space:nowrap;width:auto;border-left:0;border-bottom:4px solid transparent}nav button.on{border-bottom-color:var(--rc)}
+ main{padding:16px;background-image:repeating-linear-gradient(180deg,transparent 0 27px,#dedad0 27px 28px)}#login .card{padding:22px 18px}}
 </style></head><body>
 <div id="app"><div id="login"></div></div>
 <script>
 // =====================================================================
-// SCOLARIS – interface. Toutes les données viennent de l'API ; l'école
+// Classéo – interface. Toutes les données viennent de l'API ; l'école
 // est déterminée par le jeton côté serveur (jamais par la page).
 // =====================================================================
 const ROLES={admin:'Administrateur',directeur:'Directeur',enseignant:'Enseignant',comptable:'Comptable',parent:'Parent',eleve:'Élève'};
 const DAYS=['','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+// Séances à la tunisienne (1 h 30 chacune)
+const SEANCES=['','08:30 – 10:00','10:10 – 11:40','11:50 – 13:20','13:30 – 15:00','15:10 – 16:40','16:50 – 18:20'];
+// Évaluations à la tunisienne : [abréviation, style dans le calendrier, couleur de l'étiquette]
+const EVT={'Devoir à la maison':['DM','',''],'Devoir de contrôle':['DC','c','o'],'Devoir de synthèse':['DS','','r'],'Oral':['O','c','o']};
+const evTag=e=>`<span class="tag ${(EVT[e.type]||[])[2]||''}">${esc(e.type)}</span>`;
 const STAFF=['admin','directeur','enseignant','comptable'];
 let ses=null,tok=null,DB={},cur='',edit={},ttSel={mode:'class',id:null};
 const today=new Date(),TODAY=today.toISOString().slice(0,10);
@@ -77,20 +139,57 @@ const BI=['|Pilotage','dash','fin','ped','abs','rh','insc','comm','occ','risk','
 const MENU={admin:[...BI,...GES,'pay','|Vie scolaire','hw','cal','msg','|Sécurité','iso'],directeur:[...BI,...GES,'|Vie scolaire','hw','cal','msg'],
  enseignant:['stu','tt','hw','cal','msg'],comptable:['pay','stu','msg'],parent:['child','tt','hw','cal','msg'],eleve:['child','tt','hw','cal']};
 const LAB={dash:'Tableau de bord',fin:'Financier',ped:'Pédagogique',abs:'Absences',rh:'Enseignants RH',insc:'Inscriptions',comm:'Communications',occ:'Salles occupation',risk:'Alertes précoces',strat:'Stratégie prévisions',
- stu:'Élèves',cls:'Classes',sub:'Matières',tea:'Enseignants',room:'Salles',tt:'Emploi du temps',pay:'Paiements',hw:'Devoirs & contrôles',cal:'Calendrier scolaire',msg:'Messagerie',iso:'Test d’isolation',child:'Mon suivi'};
+ stu:'Élèves',cls:'Classes',sub:'Matières',tea:'Enseignants',room:'Salles',tt:'Emploi du temps',pay:'Paiements',hw:'Devoirs & évaluations',cal:'Calendrier scolaire',msg:'Messagerie',iso:'Test d’isolation',child:'Mon suivi'};
 
 // ---------- Connexion (aucun compte affiché : les identifiants sont dans le document remis) ----------
-function loginView(msg=''){$('#app').innerHTML=`<div id="login"><div class="brand" style="font-size:44px">SCOLA<b>RIS</b></div>
-<p style="color:var(--mu);margin:4px 0 18px">Plateforme SaaS de gestion scolaire · multi-écoles · multi-profils</p>
-<div class="card"><h3>Connexion</h3><form class="f" style="grid-template-columns:1fr" onsubmit="login();return false">
-<label class="lbl">E-mail<input id="em" autocomplete="username" required></label><label class="lbl">Mot de passe<input id="pw" type="password" autocomplete="current-password" required></label>
-<button class="b">Entrer</button></form><div class="ko">${esc(msg)}</div></div>
-<p class="lbl">Connexion sécurisée HTTPS · mots de passe hachés (bcrypt)</p></div>`}
+// Logo : une toque de diplômé blanche dans un carré rouge
+const LOGO=`<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#d21f2f"/><path d="M24 13 7 21l17 8 17-8z" fill="#fff"/><path d="M14 25v7c0 2.5 4.5 5 10 5s10-2.5 10-5v-7l-10 5z" fill="#fff" opacity=".85"/><path d="M39 22v9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const ICO={mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+ lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'};
+// Illustration de la page d'accueil : une école (toit rouge, horloge, drapeau rouge au croissant, arbres, livres)
+const SCHOOL_SVG=`<svg class="illu" viewBox="0 0 480 340" aria-hidden="true">
+<circle cx="240" cy="190" r="150" fill="rgba(255,255,255,.04)"/>
+<ellipse cx="240" cy="304" rx="225" ry="14" fill="rgba(0,0,0,.35)"/>
+<rect x="10" y="296" width="460" height="6" rx="3" fill="#3a3a3f"/>
+<g><rect x="38" y="250" width="8" height="48" fill="#55555b"/><circle cx="42" cy="232" r="30" fill="#45454b"/><circle cx="26" cy="250" r="18" fill="#4f4f55"/><circle cx="58" cy="248" r="16" fill="#3e3e44"/></g>
+<g><rect x="434" y="246" width="8" height="52" fill="#55555b"/><circle cx="438" cy="226" r="32" fill="#45454b"/><circle cx="454" cy="246" r="18" fill="#4f4f55"/><circle cx="420" cy="244" r="16" fill="#3e3e44"/></g>
+<rect x="74" y="186" width="110" height="112" fill="#e4e4e6"/><rect x="68" y="176" width="122" height="14" rx="2" fill="#a9a9ae"/>
+<rect x="296" y="186" width="110" height="112" fill="#e4e4e6"/><rect x="290" y="176" width="122" height="14" rx="2" fill="#a9a9ae"/>
+<g fill="#2e2e33"><rect x="88" y="204" width="22" height="26" rx="2"/><rect x="118" y="204" width="22" height="26" rx="2"/><rect x="148" y="204" width="22" height="26" rx="2"/><rect x="88" y="248" width="22" height="26" rx="2"/><rect x="118" y="248" width="22" height="26" rx="2"/><rect x="148" y="248" width="22" height="26" rx="2"/>
+<rect x="310" y="204" width="22" height="26" rx="2"/><rect x="340" y="204" width="22" height="26" rx="2"/><rect x="370" y="204" width="22" height="26" rx="2"/><rect x="310" y="248" width="22" height="26" rx="2"/><rect x="340" y="248" width="22" height="26" rx="2"/><rect x="370" y="248" width="22" height="26" rx="2"/></g>
+<g fill="rgba(255,255,255,.18)"><rect x="90" y="206" width="6" height="10"/><rect x="120" y="206" width="6" height="10"/><rect x="150" y="206" width="6" height="10"/><rect x="312" y="206" width="6" height="10"/><rect x="342" y="206" width="6" height="10"/><rect x="372" y="206" width="6" height="10"/></g>
+<rect x="168" y="138" width="144" height="160" fill="#f5f5f6"/>
+<polygon points="156,144 240,88 324,144" fill="#d21f2f"/><polygon points="156,144 240,88 240,144" fill="#e8384a" opacity=".5"/>
+<circle cx="240" cy="122" r="14" fill="#fff"/><circle cx="240" cy="122" r="14" fill="none" stroke="#2e2e33" stroke-width="2"/><path d="M240 114v8l6 4" stroke="#2e2e33" stroke-width="2" fill="none" stroke-linecap="round"/>
+<line x1="240" y1="88" x2="240" y2="40" stroke="#9a9aa0" stroke-width="3" stroke-linecap="round"/>
+<path d="M242 42h40l-7 11 7 11h-40z" fill="#d21f2f"/><circle cx="259" cy="53" r="7" fill="#fff"/><circle cx="261" cy="53" r="5" fill="#d21f2f"/><circle cx="262.5" cy="53" r="4.2" fill="#fff"/><path d="m260.6 53 2.6-1.2-1 2.2 0-2.2 1.2 1.9z" fill="#d21f2f"/>
+<g fill="#2e2e33"><rect x="184" y="160" width="28" height="32" rx="3"/><rect x="268" y="160" width="28" height="32" rx="3"/></g>
+<g fill="rgba(255,255,255,.18)"><rect x="187" y="163" width="8" height="12"/><rect x="271" y="163" width="8" height="12"/></g>
+<rect x="216" y="236" width="48" height="62" fill="#2e2e33"/><circle cx="240" cy="236" r="24" fill="#2e2e33"/><line x1="240" y1="216" x2="240" y2="298" stroke="#45454b" stroke-width="2"/>
+<circle cx="234" cy="268" r="2.2" fill="#d21f2f"/><circle cx="246" cy="268" r="2.2" fill="#d21f2f"/>
+<rect x="200" y="298" width="80" height="6" fill="#bdbdc2"/>
+<rect x="184" y="206" width="112" height="16" rx="3" fill="#d21f2f"/><text x="240" y="218" text-anchor="middle" font-family="Nunito,Arial" font-weight="800" font-size="10" fill="#fff" letter-spacing="2">ÉCOLE</text>
+<g transform="translate(330 300) rotate(-4)"><rect x="0" y="-12" width="54" height="12" rx="2" fill="#d21f2f"/><rect x="4" y="-24" width="48" height="12" rx="2" fill="#8d8d92"/><rect x="-2" y="-36" width="52" height="12" rx="2" fill="#f2f2f0"/></g>
+<g transform="translate(96 296) rotate(-18)"><rect x="0" y="-6" width="56" height="9" rx="1.5" fill="#e8b23a"/><polygon points="56,-6 68,-1.5 56,3" fill="#f2d7a8"/><polygon points="64,-3 68,-1.5 64,0" fill="#2e2e33"/><rect x="-6" y="-6" width="7" height="9" rx="1.5" fill="#d21f2f"/></g>
+</svg>`;
+function togglePw(b){const i=$('#pw');i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'👁':'🙈';b.title=i.type==='password'?'Afficher le mot de passe':'Masquer le mot de passe'}
+function loginView(msg=''){$('#app').className='login';$('#app').innerHTML=`<section class="hero"><div class="hero-in">
+<div class="logo">${LOGO}<span>Class<b>éo</b></span></div>
+${SCHOOL_SVG}
+<h1>La gestion de votre école, <em>simplement.</em></h1>
+</div></section><section class="side"><div id="login">
+<h2>Connexion</h2><p class="hint">Connectez-vous à votre espace.</p>
+<div class="card"><form class="f" style="grid-template-columns:1fr" onsubmit="login();return false">
+<label class="lbl">E-mail<span class="fld">${ICO.mail}<input id="em" type="email" autocomplete="username" placeholder="exemple@ecole.tn" required></span></label>
+<label class="lbl">Mot de passe<span class="fld">${ICO.lock}<input id="pw" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required style="padding-right:44px"><button type="button" class="eye" onclick="togglePw(this)" title="Afficher le mot de passe">👁</button></span></label>
+<button class="b">Se connecter</button></form><div class="ko" style="margin-top:12px">${esc(msg)}</div></div>
+<p class="foot">🔒 Connexion sécurisée HTTPS</p></div>
+<p class="copy">© ${today.getFullYear()} Classéo · Projet Cloud &amp; Big Data – ISG Sousse</p></section>`}
 async function login(){const em=val('em').trim();try{const d=await api('/login',{method:'POST',body:{email:em,password:val('pw')}});tok=d.token;
  const p=JSON.parse(atob(tok.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));ses={school_id:p.school_id,role:p.role,sid:p.sid,email:em,school:d.school||{name:'École',plan:''}};
  await load();cur=MENU[ses.role].find(k=>k[0]!=='|');shell()}catch(e){tok=null;loginView(e.message)}}
 function logout(m=''){tok=null;ses=null;DB={};loginView(m)}
-function shell(){$('#app').innerHTML=`<aside><div class="brand">SCOLA<b>RIS</b></div><div class="who"><b>${esc(ses.school.name)}</b>${ROLES[ses.role]} · ${esc(ses.email)}<br>Plan ${esc(ses.school.plan)}</div>
+function shell(){$('#app').className='';$('#app').innerHTML=`<aside class="chalkboard"><div class="brand">Class<b>éo</b></div><div class="who"><b>${esc(ses.school.name)}</b>${ROLES[ses.role]} · ${esc(ses.email)}<br>Plan ${esc(ses.school.plan)}</div>
 <nav>${MENU[ses.role].map(k=>k[0]==='|'?`<div class="sec">${k.slice(1)}</div>`:`<button id="n_${k}" onclick="go('${k}')">${LAB[k]}</button>`).join('')}<button onclick="logout()">⟵ Déconnexion</button></nav></aside><main id="main"></main>`;go(cur)}
 function go(k){cur=k;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.id==='n_'+k));const t=LAB[k].split(' ');
  $('#main').innerHTML=`<div class="top"><h2>${t[0]} <i>${t.slice(1).join(' ')||'/'}</i></h2><span class="lbl">${esc(ses.school.name)} · ${today.toLocaleDateString('fr-FR',{dateStyle:'long'})}</span></div><div id="v"></div>`;
@@ -147,8 +246,11 @@ tt(){const TT=T('tt'),adm=has('admin');
  const uniq=a=>[...new Map(a.map(x=>[x[0],x])).values()].sort((a,b)=>String(a[1]).localeCompare(b[1]));
  if(!modes[ttSel.mode])ttSel.mode='class';const list=uniq(modes[ttSel.mode][1]);if(!list.some(x=>x[0]==ttSel.id))ttSel.id=list[0]&&list[0][0];
  const S=own()?TT:TT.filter(x=>x[ttSel.mode+'_id']==ttSel.id);
- const grid=`<div class="sc"><div class="tt">${[1,2,3,4,5,6].map(d=>`<div><h3>${DAYS[d]}</h3>${S.filter(x=>x.day===d).sort((a,b)=>a.start_h-b.start_h).map(x=>`<div class="sl"><b>${x.start_h}h – ${x.end_h}h · ${esc(x.subject)}</b><small>${ttSel.mode!=='class'||own()?esc(x.class)+' · ':''}${ttSel.mode!=='teacher'?esc(x.teacher)+' · ':''}${ttSel.mode!=='room'?esc(x.room):''}</small>${adm?`<button class="b s" style="margin-top:4px" onclick="delSlot(${x.id})">Suppr.</button>`:''}</div>`).join('')}</div>`).join('')}</div></div>`;
- const H=(a,b)=>Array.from({length:b-a+1},(_,i)=>[a+i,(a+i)+' h']);
+ // Grille à la tunisienne : une ligne par séance (S1…S6), une colonne par jour
+ const cell=x=>`<div class="sl k-${x.kind}"><span class="kd">${x.kind}</span><b>${esc(x.subject)}</b><small>${ttSel.mode!=='class'||own()?esc(x.class)+' · ':''}${ttSel.mode!=='teacher'?esc(x.teacher)+' · ':''}${ttSel.mode!=='room'?esc(x.room):''}</small>${adm?`<button class="b s" onclick="delSlot(${x.id})">Suppr.</button>`:''}</div>`;
+ const grid=`<div class="sc"><table class="ttb"><tr><th>Séance</th>${[1,2,3,4,5,6].map(d=>`<th>${DAYS[d]}</th>`).join('')}</tr>
+ ${[1,2,3,4,5,6].map(n=>`${n===4?'<tr class="pause"><td colspan="7">Pause déjeuner</td></tr>':''}<tr><td class="sn"><b>S${n}</b><small>${SEANCES[n]}</small></td>${[1,2,3,4,5,6].map(d=>`<td>${S.filter(x=>x.day===d&&x.seance===n).map(cell).join('')}</td>`).join('')}</tr>`).join('')}</table></div>
+ <p class="lbl"><span class="tag">Cours</span> <span class="tag r">TD</span> travaux dirigés <span class="tag o">TP</span> travaux pratiques · 1 séance = 1 h 30</p>`;
  return `${own()?`<p class="lbl">Emploi du temps de la classe ${esc((me()||{}).cl)}</p>`:`<div class="f" style="max-width:520px"><label class="lbl">Afficher par<select onchange="ttSel.mode=this.value;ttSel.id=null;go('tt')">${opts(Object.entries(modes).map(([k,v])=>[k,v[0]]),ttSel.mode)}</select></label><label class="lbl">${modes[ttSel.mode][0]}<select onchange="ttSel.id=this.value;go('tt')">${opts(list,ttSel.id)}</select></label></div>`}
  ${adm?`<div class="card"><h3>Ajouter un créneau</h3><div class="f">
  <label class="lbl">Classe<select id="t_c">${opts(T('classes').map(c=>[c.id,c.name]),ttSel.mode==='class'?ttSel.id:'')}</select></label>
@@ -156,26 +258,27 @@ tt(){const TT=T('tt'),adm=has('admin');
  <label class="lbl">Enseignant<select id="t_t">${opts(T('teachers').map(t=>[t.id,t.name+(t.subject?' ('+t.subject+')':'')]),(T('teachers').find(t=>T('subjects')[0]&&t.subject_id===T('subjects')[0].id)||{}).id)}</select></label>
  <label class="lbl">Salle<select id="t_r">${opts(T('rooms').map(r=>[r.id,r.name]))}</select></label>
  <label class="lbl">Jour<select id="t_d">${opts([1,2,3,4,5,6].map(d=>[d,DAYS[d]]))}</select></label>
- <label class="lbl">Début<select id="t_a">${opts(H(8,17),8)}</select></label><label class="lbl">Fin<select id="t_b">${opts(H(9,18),10)}</select></label>
- <button class="b" onclick="addSlot()">Ajouter</button></div><div id="tterr"></div><p class="lbl">Les conflits (même salle, même enseignant ou même classe au même moment) sont détectés et refusés par le serveur.</p></div>`:''}
+ <label class="lbl">Séance<select id="t_n">${opts([1,2,3,4,5,6].map(n=>[n,'S'+n+' · '+SEANCES[n]]))}</select></label>
+ <label class="lbl">Type<select id="t_k">${opts(['Cours','TD','TP'])}</select></label>
+ <button class="b" onclick="addSlot()">Ajouter</button></div><div id="tterr"></div><p class="lbl">Les conflits (même salle, même enseignant ou même classe sur la même séance) sont détectés et refusés par le serveur.</p></div>`:''}
  ${S.length?grid:'<p class="lbl">Aucun créneau.</p>'}`},
 pay(){const S=T('students'),can=has('admin','comptable');
  return `${can?`<div class="card"><h3>Nouveau paiement</h3><div class="f"><select id="ps">${opts(S.map(s=>[s.id,s.name]))}</select><input id="pa" type="number" min="1" value="300"><select id="pm">${opts(['Espèces','Virement','Chèque','Mobile money'])}</select><button class="b" onclick="addPay()">Enregistrer</button></div><div class="lbl">Un message automatique est envoyé au parent avec le nouveau solde.</div></div>`:''}
  <div class="card sc"><table><tr><th>Date</th><th>Élève</th><th>Montant</th><th>Mode</th></tr>${T('payments').map(p=>`<tr><td>${p.date}</td><td>${esc((get('students',p.sid)||{name:'(élève supprimé)'}).name)}</td><td>${p.amt} DT</td><td>${esc(p.mode)}</td></tr>`).join('')}</table></div>
  <h3 style="margin:16px 0 8px">Impayés</h3><div class="card sc"><table>${S.filter(s=>paid(s)<fee(s)).map(s=>`<tr><td>${esc(s.name)}</td><td>Reste ${fee(s)-paid(s)} DT</td><td><span class="tag ${paid(s)<=fee(s)/3?'r':'o'}">${paid(s)<=fee(s)/3?'critique':'à relancer'}</span></td></tr>`).join('')}</table></div>`},
 hw(){const can=has('admin','enseignant'),E=T('events').filter(e=>own()?e.cl===(me()||{}).cl:true);
- return `${can?`<div class="card"><h3>Publier</h3><div class="f"><select id="et">${opts(['Devoir','Contrôle','Examen','Oral'])}</select><input id="ett" placeholder="Titre / consignes"><select id="ec">${opts(CLS())}</select><input id="ed" type="date" value="${TODAY}"><button class="b" onclick="addEv()">Publier</button></div></div>`:''}
- <div class="card sc"><table><tr><th>Date</th><th>Type</th><th>Titre</th><th>Classe</th>${can?'<th></th>':''}</tr>${E.map(e=>`<tr><td>${e.date}${e.date<TODAY?' <span class="lbl">passé</span>':''}</td><td><span class="tag ${e.type==='Examen'?'r':'o'}">${e.type}</span></td><td>${esc(e.title)}</td><td>${esc(e.cl)}</td>${can?`<td><button class="b s" onclick="delEv(${e.id})">Suppr.</button></td>`:''}</tr>`).join('')}</table>${E.length?'':'<p class="lbl">Rien de prévu.</p>'}</div>`},
+ return `${can?`<div class="card"><h3>Publier</h3><div class="f"><select id="et">${opts(Object.keys(EVT))}</select><input id="ett" placeholder="Titre / consignes"><select id="ec">${opts(CLS())}</select><input id="ed" type="date" value="${TODAY}"><button class="b" onclick="addEv()">Publier</button></div></div>`:''}
+ <div class="card sc"><table><tr><th>Date</th><th>Type</th><th>Titre</th><th>Classe</th>${can?'<th></th>':''}</tr>${E.map(e=>`<tr><td>${e.date}${e.date<TODAY?' <span class="lbl">passé</span>':''}</td><td>${evTag(e)}</td><td>${esc(e.title)}</td><td>${esc(e.cl)}</td>${can?`<td><button class="b s" onclick="delEv(${e.id})">Suppr.</button></td>`:''}</tr>`).join('')}</table>${E.length?'':'<p class="lbl">Rien de prévu.</p>'}</div>`},
 cal(){const E=T('events').filter(e=>own()?e.cl===(me()||{}).cl:true),{y,m}=cal,first=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
  let c=['L','M','M','J','V','S','D'].map(d=>`<div class="h">${d}</div>`).join('')+'<div></div>'.repeat(first);
- for(let d=1;d<=n;d++){const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;c+=`<div class="${ds===TODAY?'td':''}"><b>${d}</b>${E.filter(e=>e.date===ds).map(e=>`<em class="${e.type==='Devoir'?'':'c'}" title="${esc(e.type+' – '+e.title)}">${e.type[0]}·${esc(e.cl)} ${esc(e.title)}</em>`).join('')}</div>`}
- return `<div class="f" style="max-width:360px;grid-template-columns:auto 1fr auto"><button class="b s" onclick="calMove(-1)">◀</button><b style="text-align:center">${new Date(y,m,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'}).toUpperCase()}</b><button class="b s" onclick="calMove(1)">▶</button></div><div class="cal">${c}</div><p class="lbl">D = devoir · C = contrôle · E = examen · O = oral · cadre rouge = aujourd’hui</p>`},
+ for(let d=1;d<=n;d++){const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;c+=`<div class="${ds===TODAY?'td':''}"><b>${d}</b>${E.filter(e=>e.date===ds).map(e=>`<em class="${(EVT[e.type]||['',''])[1]}" title="${esc(e.type+' – '+e.title)}">${(EVT[e.type]||[e.type[0]])[0]}·${esc(e.cl)} ${esc(e.title)}</em>`).join('')}</div>`}
+ return `<div class="f" style="max-width:360px;grid-template-columns:auto 1fr auto"><button class="b s" onclick="calMove(-1)">◀</button><b style="text-align:center">${new Date(y,m,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'}).toUpperCase()}</b><button class="b s" onclick="calMove(1)">▶</button></div><div class="cal">${c}</div><p class="lbl">DM = devoir à la maison · DC = devoir de contrôle · DS = devoir de synthèse · O = oral · cadre rouge = aujourd’hui</p>`},
 msg(){const can=has('admin','enseignant','directeur'),M=T('msgs');
  return `${can?`<div class="card"><h3>Nouveau message</h3><div class="f"><select id="ms">${opts(T('students').map(s=>[s.id,'Parent de '+s.name]))}</select><input id="mo" placeholder="Objet"><input id="mb" placeholder="Message"><button class="b" onclick="sendMsg()">Envoyer</button></div><div class="lbl">Un message envoyé est immuable (ni modifiable, ni supprimable).</div></div>`:''}
  ${M.map(m=>`<div class="msg"><b>${esc(m.subj)}</b> <span class="lbl">· ${m.date} · ${esc(m.from)}</span><br>${esc(m.body)}</div>`).join('')||'<p class="lbl">Aucun message.</p>'}`},
 child(){const s=me();if(!s)return '<p class="lbl">Aucun élève rattaché.</p>';const P=T('payments').filter(p=>p.sid===s.id),N=T('events').filter(e=>e.cl===s.cl&&e.date>=TODAY).slice(0,5);
  return `<div class="grid"><div class="card"><div class="lbl">Élève</div><div class="kpi" style="font-size:24px">${esc(s.name)}</div>${esc(s.cl)}</div>${kpi('Moyenne générale',s.avg,1)}${kpi('Absences',s.abs)}${ses.role==='parent'?kpi('Solde restant',fee(s)-paid(s)+' DT',1):''}</div>
- <div class="two"><div class="card sc"><h3>Prochaines échéances</h3><table>${N.map(e=>`<tr><td>${e.date}</td><td><span class="tag ${e.type==='Examen'?'r':'o'}">${e.type}</span></td><td>${esc(e.title)}</td></tr>`).join('')}</table>${N.length?'':'<p class="lbl">Rien de prévu.</p>'}</div>
+ <div class="two"><div class="card sc"><h3>Prochaines échéances</h3><table>${N.map(e=>`<tr><td>${e.date}</td><td>${evTag(e)}</td><td>${esc(e.title)}</td></tr>`).join('')}</table>${N.length?'':'<p class="lbl">Rien de prévu.</p>'}</div>
  ${ses.role==='parent'?`<div class="card sc"><h3>Paiements</h3><table>${P.map(p=>`<tr><td>${p.date}</td><td>${p.amt} DT</td><td>${esc(p.mode)}</td></tr>`).join('')}</table>${P.length?'':'<p class="lbl">Aucun paiement.</p>'}</div>`:''}</div>`},
 risk(){const S=T('students').filter(s=>risk(s).length).sort((a,b)=>risk(b).length-risk(a).length);
  return `<div class="grid">${kpi('Risque élevé',S.filter(s=>risk(s).length>=2).length)}${kpi('À surveiller',S.filter(s=>risk(s).length===1).length,1)}</div><div class="card sc"><table><tr><th>Élève</th><th>Classe</th><th>Signaux</th><th>Niveau</th></tr>${S.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.cl)}</td><td>${risk(s).join(' · ')}</td><td><span class="tag ${risk(s).length>=2?'r':'o'}">${risk(s).length>=2?'élevé':'surveillance'}</span></td></tr>`).join('')}</table></div>`},
@@ -185,11 +288,12 @@ abs(){const S=T('students');return `<div class="two"><div class="card"><h3>Absen
 rh:()=>dashAsync('rh',d=>{const E=d.enseignants,over=E.filter(t=>t.heures>t.max_hours),under=E.filter(t=>t.heures<t.max_hours/2);
  return `<div class="grid">${kpi('Enseignants',E.length)}${kpi('Heures / semaine',E.reduce((a,t)=>a+t.heures,0),1)}${kpi('En surcharge',over.length)}${kpi('En sous-charge',under.length,1)}</div>
  <div class="two"><div class="card sc"><h3>Charge horaire</h3><table><tr><th>Enseignant</th><th>Matière</th><th>Heures</th><th></th></tr>${E.map(t=>`<tr><td>${esc(t.name)}</td><td>${esc(t.matiere||'—')}</td><td>${t.heures} / ${t.max_hours} h</td><td>${t.heures>t.max_hours?'<span class="tag r">surcharge</span>':t.heures<t.max_hours/2?'<span class="tag o">sous-charge</span>':'<span class="tag">équilibré</span>'}</td></tr>`).join('')}</table></div>
- <div class="card"><h3>Heures par matière</h3>${bars(d.par_matiere.map(m=>[`${m.matiere} (coef ${+m.coef}, ${m.enseignants} ens.)`,m.heures]),Math.max(...d.par_matiere.map(m=>m.heures),1))}</div></div>`}),
+ <div class="card"><h3>Heures par matière</h3>${bars(d.par_matiere.map(m=>[`${m.matiere} (coef ${+m.coef}, ${m.enseignants} ens.)`,m.heures]),Math.max(...d.par_matiere.map(m=>m.heures),1))}</div>
+ <div class="card"><h3>Répartition Cours / TD / TP</h3>${bars(d.par_type.map(k=>[`${k.kind} · ${k.seances} séances`,k.seances,k.kind==='TD'?'r':'']),Math.max(...d.par_type.map(k=>k.seances),1))}<p class="lbl">1 séance = 1 h 30</p></div></div>`}),
 insc(){const S=T('students'),O=[...new Set(S.map(s=>s.origin))],Y=[...new Set(S.map(s=>s.enrolled_year))].sort();return `<div class="grid">${kpi('Inscrits',S.length)}${kpi('Nouveaux ('+today.getFullYear()+')',S.filter(s=>s.enrolled_year===today.getFullYear()).length,1)}${kpi('Prévision année suivante',Math.round(S.length*.9+3))}</div><div class="two"><div class="card"><h3>Par année d’inscription</h3>${bars(Y.map(y=>[y,S.filter(s=>s.enrolled_year===y).length]),S.length)}</div><div class="card"><h3>Origine géographique</h3>${bars(O.map(o=>[o,S.filter(s=>s.origin===o).length]),S.length)}</div></div>`},
 comm(){const S=T('students'),M=T('msgs'),no=S.filter(s=>!M.some(m=>m.sid===s.id));return `<div class="grid">${kpi('Messages envoyés',M.length)}${kpi('Parents sans message',no.length,1)}</div><div class="card"><h3>Suivi renforcé conseillé</h3><p>${no.filter(s=>risk(s).length).map(s=>esc(s.name)).join(', ')||'Aucun'}</p></div>`},
 occ:()=>dashAsync('salles',d=>`<div class="grid">${kpi('Salles',d.occupation.length)}${kpi('Conflits d’horaires',d.conflits[0].n,1)}${kpi('Sous-utilisées (< 25 %)',d.occupation.filter(r=>r.taux<25).length)}</div>
- <div class="two"><div class="card"><h3>Taux d’occupation des salles</h3>${bars(d.occupation.map(r=>[`${r.name} · ${r.heures} h`,r.taux,r.taux<25?'':'r']),100)}<p class="lbl">Base : 48 h disponibles par semaine (6 jours × 8 h)</p></div>
+ <div class="two"><div class="card"><h3>Taux d’occupation des salles</h3>${bars(d.occupation.map(r=>[`${r.name} · ${r.seances} séances (${r.heures} h) · ${r.taux} %`,r.taux,r.taux<25?'':'r']),100)}<p class="lbl">Base : 36 séances par semaine (6 jours × 6 séances)</p></div>
  <div class="card"><h3>Équilibre de la semaine (heures)</h3>${bars(d.par_jour.map(j=>[DAYS[j.day],j.heures]),Math.max(...d.par_jour.map(j=>j.heures),1))}</div>
  <div class="card"><h3>Heures de cours par classe</h3>${bars(d.par_classe.map(c=>[c.name,c.heures]),Math.max(...d.par_classe.map(c=>c.heures),1))}</div></div>`),
 strat(){const S=T('students'),n=S.length,prev=Math.round(n*.9+3),C=T('classes'),places=C.reduce((a,c)=>a+c.capacity,0),Te=T('teachers'),hd=Te.reduce((a,t)=>a+t.max_hours,0),hu=Te.reduce((a,t)=>a+t.hours,0),R=[];
@@ -212,7 +316,7 @@ function editStu(id){const s=get('students',id),b={};
  const n=prompt('Moyenne (0-20)',s.avg);if(n===null)return;const a=prompt('Absences (jours)',s.abs);if(a===null)return;
  b.avg_grade=+String(n).replace(',','.');b.abs_count=+a;run(async()=>{await api('/students/'+id,{method:'PUT',body:b});await refresh('stu')})}
 function delStu(id){if(confirm('Supprimer cet élève ? (suppression logique, journalisée)'))run(async()=>{await api('/students/'+id,{method:'DELETE'});await refresh('stu')})}
-function addSlot(){const b={class_id:+val('t_c'),subject_id:+val('t_s'),teacher_id:+val('t_t'),room_id:+val('t_r'),day:+val('t_d'),start_h:+val('t_a'),end_h:+val('t_b')};
+function addSlot(){const b={class_id:+val('t_c'),subject_id:+val('t_s'),teacher_id:+val('t_t'),room_id:+val('t_r'),day:+val('t_d'),seance:+val('t_n'),kind:val('t_k')};
  api('/timetable',{method:'POST',body:b}).then(()=>{ttSel={mode:'class',id:b.class_id};return refresh('tt')}).catch(e=>{$('#tterr').innerHTML=`<div class="err">${esc(e.message)}</div>`})}
 function delSlot(id){if(confirm('Supprimer ce créneau ?'))run(async()=>{await api('/timetable/'+id,{method:'DELETE'});await refresh('tt')})}
 function calMove(d){let m=cal.m+d,y=cal.y;if(m<0){m=11;y--}if(m>11){m=0;y++}cal={y,m};go('cal')}
@@ -228,7 +332,7 @@ async function runIso(){const out=[],ids=t=>T(t).map(x=>x.id);
  await t(`Modifier la classe n° ${c} → refusé`,()=>refused('/classes/'+c,{method:'PUT',body:{capacity:99}}));
  await t(`Supprimer l’enseignant n° ${te} → refusé`,()=>refused('/teachers/'+te,{method:'DELETE'}));
  const k=T('classes')[0],su=T('subjects')[0],me2=T('teachers')[0];
- if(k&&su&&me2)await t(`Créneau dans la salle n° ${r} d’une autre école → refusé`,()=>refused('/timetable',{method:'POST',body:{class_id:k.id,subject_id:su.id,teacher_id:me2.id,room_id:r,day:6,start_h:16,end_h:17}}));
+ if(k&&su&&me2)await t(`Créneau dans la salle n° ${r} d’une autre école → refusé`,()=>refused('/timetable',{method:'POST',body:{class_id:k.id,subject_id:su.id,teacher_id:me2.id,room_id:r,day:6,seance:6,kind:'Cours'}}));
  await t('Envoyer un message à l’élève n° '+o+' → refusé',()=>refused('/messages',{method:'POST',body:{student_id:o,subject:'test'}}));
  $('#isr').innerHTML=out.join('')}
 loginView();
